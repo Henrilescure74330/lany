@@ -1031,6 +1031,13 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
   // Musique de la BD : « Dancing Queen » (ABBA, clip officiel) dans le lecteur visible de la couverture ; secours : ballade originale au piano (MP3 intégré).
   // Plusieurs versions de Dancing Queen : si YouTube refuse l'intégration de l'une (erreur 101/150), on passe à la suivante.
+  var son=document.getElementById('son'), P=null; try{ if(window.parent!==window&&parent.musiqueBD) P=parent.musiqueBD; }catch(_){}
+  if(P){ // Musique pilotée par la page de connexion (Dancing Queen au piano, sans vidéo)
+    window.majSonParent=function(j){ son.textContent=j?'🔊':'🔇'; son.classList.toggle('joue',j); son.setAttribute('aria-label',j?'Couper la musique':'Lancer la musique'); };
+    window.majSonParent(P.joue());
+    son.addEventListener('click',function(){ P.basculer(); });
+    ['pointerup','touchend','click','keydown'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target!==son) P.toucher(); },true); });
+  } else {
   var VIDS=['xFrGuyw1V8s','YkLLcIKhJ64','BSxDs0F8BFY','nd6PE1JnL50','UGnnsXLSmdY'], iv=0, VIDEO=VIDS[0], audio=document.getElementById('musique'), son=document.getElementById('son');
   var yt=null, ytPret=false, ytOk=true, veut=false, joue=false, ytJoue=false, ytFini=false;
   function maj(){ son.textContent=joue?'🔊':'🔇'; son.classList.toggle('joue',joue); son.setAttribute('aria-label',joue?'Couper la musique':'Lancer la musique'); }
@@ -1058,7 +1065,8 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   // Au toucher (même plus tard) : on retente ABBA tant qu'il ne joue pas, la mélodie de secours ne sert qu'en attendant.
   function premier(e){ if(coupe||ytJoue||e.target===son) return; if(joue&&!ytPret) return; jouer(); surveille(); }
   ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(t){ document.addEventListener(t,premier,true); });
-  document.getElementById('go').addEventListener('click',function(){ if(!joue){ jouer(); surveille(); } document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); });
+  }
+  document.getElementById('go').addEventListener('click',function(){ if(P) P.toucher(); else if(!joue){ jouer(); surveille(); } document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); });
 
   // Chemin
   var cm=document.getElementById('chemin-msg');
@@ -1105,7 +1113,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
   // Dancing Queen
   var qt=document.getElementById('queen-titre');
-  function lanceQueen(){ if(ytOk&&ytPret&&joue){ try{ yt.seekTo(0); yt.playVideo(); }catch(_){} return; }
+  function lanceQueen(){ if(P){ P.toucher(); return; } if(ytOk&&ytPret&&joue){ try{ yt.seekTo(0); yt.playVideo(); }catch(_){} return; }
     jouer(); surveille(); }
   document.getElementById('btn-queen').addEventListener('click',function(){ lanceQueen(); soiree.classList.add('fete','queen'); be.textContent='🔁 Rejouer l\'entrée';
     qt.textContent=''; em.textContent='Les premières notes d\'ABBA… et Lany fonce sur la piste. Vattana n\'a même pas eu le temps de poser son verre. 😂';
@@ -1196,7 +1204,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     b.setAttribute('aria-label','Toucher l\'étoile '+(i+1));
     b.addEventListener('click',function(){ if(b.classList.contains('allume')) return; b.classList.add('allume'); rest--; confettis(25);
       document.getElementById('consigne').textContent=rest?'Encore '+rest+' étoile'+(rest>1?'s':'')+' ✨':'Les sept vœux s\'envolent vers Lany ✨';
-      if(!rest){ var mot=document.getElementById('mot'); mot.classList.add('visible'); confettis(300); jouer(); setTimeout(function(){ mot.scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'}); },500); } });
+      if(!rest){ var mot=document.getElementById('mot'); mot.classList.add('visible'); confettis(300); if(P) P.toucher(); else jouer(); setTimeout(function(){ mot.scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'}); },500); } });
     ciel.appendChild(b); });
 
   // Confettis or, rose et nacre

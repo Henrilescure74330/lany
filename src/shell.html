@@ -69,9 +69,9 @@ async function ouvrir(mdp){
   var cle=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(CHIFFRE.s),iterations:CHIFFRE.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(CHIFFRE.i)},cle,b64(CHIFFRE.c)));
 }
-var VIDEO='u8VHc0xL_10', m0=document.getElementById('m0'), mus=document.getElementById('mus');
+var VIDBD='doM_LWo-74A', modeBD=false, bdCharge=false, cadre=null, VIDEO='u8VHc0xL_10', m0=document.getElementById('m0'), mus=document.getElementById('mus');
 var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
-function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.classList.toggle('joue',joue); }
+function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.classList.toggle('joue',joue); try{ cadre&&cadre.contentWindow.majSonParent&&cadre.contentWindow.majSonParent(joue); }catch(_){} }
 function joueM(){ veut=true; if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(70); yt.playVideo(); }catch(e){} } } else { m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
 var coupe=false; function coupeM(){ coupe=true; veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
 m0.addEventListener('play',function(){ joue=true; majM(); }); m0.addEventListener('pause',function(){ if(!ytOk){ joue=false; majM(); } });
@@ -80,15 +80,26 @@ mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } coupe=fal
 function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
 window.onYouTubeIframeAPIReady=function(){
   yt=new YT.Player('yt0',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
-    events:{onReady:function(){ ytPret=true; if(veut) joueM(); },
+    events:{onReady:function(){ ytPret=true; if(modeBD&&!bdCharge){ chargeBD(); } else if(veut) joueM(); },
       onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); clearTimeout(verif); } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
       onError:secours}}); };
 (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
 setTimeout(function(){ if(!ytPret) secours(); },15000);
 function premier(e){ if(joue||coupe||e.target===mus) return; joueM(); surveille(); }
 document.addEventListener('pointerdown',premier,true); document.addEventListener('keydown',premier,true);
-function afficher(html, jouer){ try{ yt&&yt.stopVideo(); }catch(_){} try{ m0.pause(); }catch(_){} document.open(); document.write(html); document.close();
-  if(jouer) setTimeout(function(){ if(window.jouerMusique) window.jouerMusique(); },300); }
+// La BD s'ouvre dans un cadre plein écran : le lecteur audio de la page de connexion (qui marche) reste vivant
+// et enchaîne sur « Dancing Queen » au piano. Aucune vidéo visible, seulement la musique.
+function chargeBD(){ bdCharge=true; joue=false; majM(); veut=true;
+  try{ yt.loadVideoById({videoId:VIDBD}); yt.unMute(); yt.setVolume(85); }catch(_){ secours(); } surveille(); }
+window.musiqueBD={ joue:function(){ return joue; },
+  basculer:function(){ if(joue){ coupeM(); return; } coupe=false; if(modeBD&&!bdCharge&&ytOk&&ytPret) chargeBD(); else { joueM(); surveille(); } },
+  toucher:function(){ if(coupe) return; if(modeBD&&!bdCharge&&ytOk&&ytPret){ chargeBD(); return; } if(joue) return; joueM(); surveille(); } };
+function afficher(html, geste){ modeBD=true;
+  cadre=document.createElement('iframe'); cadre.setAttribute('title','Lany, la BabyBoss');
+  cadre.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;border:0;z-index:50;background:#14123a';
+  cadre.srcdoc=html; document.body.appendChild(cadre); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+  cadre.addEventListener('load',function(){ try{ cadre.contentWindow.focus(); }catch(_){} majM(); });
+  if(geste){ coupe=false; if(ytOk&&ytPret) chargeBD(); else { veut=true; joueM(); surveille(); } } }
 document.getElementById('f').addEventListener('submit',async function(e){
   e.preventDefault(); var m=document.getElementById('mdp').value.trim().toLowerCase(), err=document.getElementById('err'), b=document.getElementById('boite');
   err.textContent='';
