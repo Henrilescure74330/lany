@@ -75,9 +75,10 @@ function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.
 function joueM(){ veut=true; if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(70); yt.playVideo(); }catch(e){} } } else { m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
 var coupe=false; function coupeM(){ coupe=true; veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
 m0.addEventListener('play',function(){ joue=true; majM(); }); m0.addEventListener('pause',function(){ if(!ytOk){ joue=false; majM(); } });
-var verif=null; function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(ytOk&&!joue&&veut) secours(); },5000); }
+var verif=null; function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(!(ytOk&&!joue&&veut)) return; if(modeBD&&ytPret){ try{ yt.unMute(); yt.playVideo(); }catch(_){} return; } secours(); },modeBD?12000:5000); }
 mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } coupe=false; joueM(); surveille(); });
-function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
+var repliPoca=false;
+function secours(){ if(!ytOk) return; if(modeBD&&ytPret&&!repliPoca){ repliPoca=true; try{ yt.loadVideoById({videoId:VIDEO}); yt.unMute(); yt.playVideo(); return; }catch(_){} } ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
 window.onYouTubeIframeAPIReady=function(){
   yt=new YT.Player('yt0',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
     events:{onReady:function(){ ytPret=true; if(modeBD&&!bdCharge){ chargeBD(); } else if(veut) joueM(); },
@@ -97,9 +98,10 @@ window.musiqueBD={ joue:function(){ return joue; },
 function afficher(html, geste){ modeBD=true;
   cadre=document.createElement('iframe'); cadre.setAttribute('title','Lany, la BabyBoss');
   cadre.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;border:0;z-index:50;background:#14123a';
-  cadre.srcdoc=html; document.body.appendChild(cadre); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+  if(geste){ coupe=false; if(ytOk&&ytPret) chargeBD(); else { veut=true; joueM(); surveille(); } }
+  document.body.appendChild(cadre); setTimeout(function(){ cadre.srcdoc=html; },350); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
   cadre.addEventListener('load',function(){ try{ cadre.contentWindow.focus(); }catch(_){} majM(); });
-  if(geste){ coupe=false; if(ytOk&&ytPret) chargeBD(); else { veut=true; joueM(); surveille(); } } }
+}
 document.getElementById('f').addEventListener('submit',async function(e){
   e.preventDefault(); var m=document.getElementById('mdp').value.trim().toLowerCase(), err=document.getElementById('err'), b=document.getElementById('boite');
   err.textContent='';
