@@ -190,6 +190,29 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .bulles-chute{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px;min-height:58px}
 .bulles-chute .bulle{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
 
+/* ---------- Jardin et soirée ---------- */
+.c-jardin{background:linear-gradient(180deg,#d8f3ff,#e9fbe0 60%,#bfe8a8);text-align:center}
+.c-jardin svg,.c-soiree svg{width:100%;margin:0 auto;display:block}
+.c-jardin .fleur{animation:flotte 3s ease-in-out infinite}
+.c-soiree{background:radial-gradient(ellipse at 50% 0%,#3b2a7a,#120f33 75%);color:var(--ivoire);text-align:center}
+.c-soiree .spot{opacity:.25;transition:opacity .3s}
+.c-soiree.fete .spot{animation:spot 1s steps(2) infinite}.c-soiree.fete .spot.b{animation-delay:.5s}
+@keyframes spot{0%{opacity:.15}50%{opacity:.75}}
+.c-soiree .boule{transform-box:fill-box;transform-origin:center;animation:tourne-b 6s linear infinite}
+@keyframes tourne-b{to{transform:rotate(360deg)}}
+.c-soiree .maries{opacity:0;transform:translateX(-260px)}
+.c-soiree.fete .maries{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.c-soiree.fete .danse{animation:danse .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes danse{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-6px)}}
+.c-soiree .note-m{opacity:0}.c-soiree.fete .note-m{animation:note-m 2s ease-out infinite}.c-soiree.fete .note-m.b{animation-delay:.7s}.c-soiree.fete .note-m.c{animation-delay:1.3s}
+@keyframes note-m{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.menu-turc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;text-align:left}
+.plat{border:2px solid var(--or);border-radius:12px;background:rgba(255,248,238,.07);padding:8px 10px;font-weight:800;font-size:14px;color:var(--ivoire)}
+.plat small{display:block;font-weight:700;opacity:.85;font-size:12.5px}
+.carte-menu{background:#fff8ee;color:var(--encre);border:3px double var(--or-f);border-radius:14px;padding:12px;margin-top:12px}
+.carte-menu h4{font:400 32px/1 var(--f-script);color:var(--rose-f);margin:0 0 4px}
+.carte-menu .plat{color:var(--encre);background:#fff;border-color:var(--sakura)}
+
 /* ---------- CH5 : royaume ---------- */
 .c-royaume{background:linear-gradient(180deg,#2a1f6b,#110f3a);color:var(--ivoire);text-align:center}
 .c-royaume svg{width:100%;max-width:720px;margin:0 auto}
@@ -612,6 +635,61 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <span class="cadre-or"></span>
       <figcaption>Tout en blanc, joue contre joue&nbsp;: la princesse et son Petit Renard.</figcaption>
     </figure>
+    <div class="case c-jardin s6 revele">
+      <p class="recit haut">Après le «&nbsp;oui&nbsp;» à la mairie, la cérémonie continue dehors, dans un jardin paradisiaque&nbsp;: des rangées de bancs, une arche de fleurs, et tous les gens qu'ils aiment réunis sous le ciel.</p>
+      <svg viewBox="0 0 640 260" aria-label="Un jardin fleuri avec une arche de fleurs, des rangées de bancs blancs pleins d'invités, et les mariés sous l'arche">
+        <rect y="150" width="640" height="110" fill="#9fd88a"/>
+        <path d="M320 260 L290 150 H350 L380 260Z" fill="#f4e9d4"/>
+        <g fill="#5aa64a" stroke="#16132b" stroke-width="2"><circle cx="40" cy="120" r="40"/><circle cx="90" cy="100" r="34"/><circle cx="600" cy="116" r="42"/><circle cx="550" cy="96" r="32"/></g>
+        <g class="fleur" font-size="18"><text x="30" y="110">🌸</text><text x="80" y="90">🌺</text><text x="590" y="108">🌸</text><text x="540" y="88">🌼</text></g>
+        <g stroke="#16132b" stroke-width="3" fill="none"><path d="M260 160 V80 Q320 20 380 80 V160" stroke="#fff" stroke-width="12"/><path d="M260 160 V80 Q320 20 380 80 V160"/></g>
+        <g font-size="16"><text x="250" y="96">🌸</text><text x="262" y="66">🌹</text><text x="290" y="46">🌸</text><text x="320" y="38">🌺</text><text x="350" y="48">🌸</text><text x="372" y="70">🌹</text><text x="376" y="100">🌸</text></g>
+        <g><circle cx="300" cy="104" r="11" fill="#f1c9a5" stroke="#16132b" stroke-width="2"/><path d="M288 100 Q290 86 302 88 Q314 90 312 104 L314 126 Q306 112 290 124Z" fill="#1a1414"/>
+          <path d="M290 116 Q300 112 310 116 L318 160 H282Z" fill="#fff" stroke="#16132b" stroke-width="2"/>
+          <circle cx="340" cy="102" r="11" fill="#e3b48c" stroke="#16132b" stroke-width="2"/><path d="M329 98 Q332 88 342 89 Q352 90 351 98Z" fill="#1a1414"/><path d="M332 106 Q340 116 348 106" fill="#3a2a22" opacity=".8"/>
+          <path d="M330 116 Q340 112 350 116 L350 160 H330Z" fill="#1f1f26" stroke="#16132b" stroke-width="2"/></g>
+        <defs><g id="banc"><rect x="0" y="0" width="110" height="10" rx="3" fill="#fff" stroke="#16132b" stroke-width="2"/><path d="M8 10 V24 M102 10 V24" stroke="#16132b" stroke-width="3"/>
+          <g font-size="16"><text x="6" y="-2">🙂</text><text x="30" y="-2">😍</text><text x="54" y="-2">🥹</text><text x="78" y="-2">😊</text></g></g></defs>
+        <use href="#banc" x="120" y="180"/><use href="#banc" x="410" y="180"/><use href="#banc" x="100" y="214"/><use href="#banc" x="430" y="214"/><use href="#banc" x="80" y="244"/><use href="#banc" x="450" y="244"/>
+      </svg>
+      <div class="bulle anim">Mesdames et messieurs, les mariés&nbsp;! 🥹💐</div>
+    </div>
+    <div class="case c-soiree s6 revele" id="soiree">
+      <p class="recit haut">Le soir, direction un beau château, un vrai manoir de conte de fées. Sur chaque table, une petite montgolfière en souvenir de la Turquie… et une piste de danse qui n'attend plus que les mariés.</p>
+      <svg viewBox="0 0 640 300" aria-label="Un château illuminé la nuit, une piste de danse avec une boule à facettes et des tables décorées de petites montgolfières ; les mariés entrent en dansant">
+        <g fill="#2a2c72" stroke="#16132b" stroke-width="3"><path d="M120 150 V70 l20 -30 20 30 V150Z"/><path d="M480 150 V70 l20 -30 20 30 V150Z"/><rect x="160" y="80" width="320" height="70"/><path d="M300 80 V40 l20 -30 20 30 V80Z"/></g>
+        <g fill="#f7e3a1"><rect x="180" y="96" width="14" height="22" rx="7"/><rect x="214" y="96" width="14" height="22" rx="7"/><rect x="412" y="96" width="14" height="22" rx="7"/><rect x="446" y="96" width="14" height="22" rx="7"/><rect x="134" y="90" width="12" height="18" rx="6"/><rect x="494" y="90" width="12" height="18" rx="6"/><rect x="314" y="46" width="12" height="18" rx="6"/></g>
+        <path d="M80 300 L170 150 H470 L560 300Z" fill="#1d1a4a"/>
+        <g opacity=".95"><path d="M140 300 L196 180 H444 L500 300Z" fill="#2a2c72"/>
+          <g stroke="#5a4bb5" stroke-width="2"><path d="M180 220 H460 M164 260 H476 M230 180 L210 300 M290 180 L282 300 M350 180 L358 300 M410 180 L430 300"/></g></g>
+        <path class="spot" d="M320 12 L200 300 H300Z" fill="#e05a8a"/><path class="spot b" d="M320 12 L340 300 H450Z" fill="#5fc6d9"/>
+        <g class="boule"><circle cx="320" cy="22" r="14" fill="#d7d7e8" stroke="#16132b" stroke-width="2"/><path d="M306 22 H334 M320 8 V36 M309 13 L331 31 M331 13 L309 31" stroke="#9a9ab8" stroke-width="1.5"/></g>
+        <defs><g id="table"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#fff8ee" stroke="#16132b" stroke-width="2"/><path d="M-30 0 V18 M30 0 V18" stroke="#fff8ee" stroke-width="3"/>
+          <path d="M0 -36 C-10 -36 -11 -22 -3 -16 L3 -16 C11 -22 10 -36 0 -36Z" fill="#e05a8a" stroke="#16132b" stroke-width="1.5"/><path d="M-3 -16 L-2 -10 M3 -16 L2 -10" stroke="#16132b"/><rect x="-3" y="-10" width="6" height="5" fill="#8a5a2b"/>
+          <rect x="10" y="-12" width="12" height="9" fill="#fff" stroke="#e8c26b" stroke-width="1.5"/></g></defs>
+        <use href="#table" x="70" y="210"/><use href="#table" x="570" y="210"/><use href="#table" x="50" y="270"/><use href="#table" x="590" y="270"/>
+        <g class="maries"><g class="danse">
+          <circle cx="296" cy="216" r="12" fill="#f1c9a5" stroke="#16132b" stroke-width="2"/><path d="M283 212 Q285 198 298 200 Q310 202 309 214 L312 236 Q302 222 286 234Z" fill="#1a1414"/>
+          <path d="M284 228 Q296 224 308 228 L322 282 H270Z" fill="#fff" stroke="#16132b" stroke-width="2"/><path d="M286 234 L266 214" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="danse"><circle cx="344" cy="214" r="12" fill="#e3b48c" stroke="#16132b" stroke-width="2"/><path d="M332 210 Q335 199 346 200 Q357 201 356 210Z" fill="#1a1414"/><path d="M335 218 Q344 230 353 218" fill="#3a2a22" opacity=".8"/>
+          <path d="M332 228 Q344 224 356 228 L356 268 H332Z" fill="#1f1f26" stroke="#16132b" stroke-width="2"/><path d="M336 268 L332 284 M352 268 L358 284" stroke="#1f1f26" stroke-width="6" stroke-linecap="round"/><path d="M356 234 L376 212" stroke="#1f1f26" stroke-width="7" stroke-linecap="round"/></g></g>
+        <g font-size="22" fill="#f7e3a1"><text class="note-m" x="250" y="200">♪</text><text class="note-m b" x="384" y="190">♫</text><text class="note-m c" x="318" y="180">🎺</text></g>
+      </svg>
+      <div class="zone-btn"><button class="btn petit" id="btn-entree" type="button">🕺 Entrée des mariés</button></div>
+      <p class="msg" id="entree-msg" aria-live="polite" style="color:var(--or-clair)">Les invités sont prêts, le DJ aussi…</p>
+      <div class="carte-menu">
+        <h4>Le menu turc</h4>
+        <p style="margin:0 0 6px;font-weight:700">Sur chaque table, le menu fait voyager les invités jusqu'en Turquie&nbsp;:</p>
+        <div class="menu-turc">
+          <div class="plat">🫓 Mezzés<small>Houmous, caviar d'aubergine, feuilles de vigne</small></div>
+          <div class="plat">🥟 Börek<small>Feuilletés croustillants au fromage</small></div>
+          <div class="plat">🍢 Köfte et brochettes<small>Grillés comme à Istanbul</small></div>
+          <div class="plat">🥗 Salade du berger<small>Tomates, concombre, persil, citron</small></div>
+          <div class="plat">🍯 Baklava<small>Pistaches et miel, pour une vie douce</small></div>
+          <div class="plat">🍬 Loukoums et çay<small>Le thé turc pour finir en beauté</small></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -824,7 +902,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
           <h4>Ma Lany chérie,</h4>
           <p>Joyeux anniversaire, ma BabyBoss&nbsp;!</p>
           <p>Je me souviens encore de toi toute petite, dans mes bras, en train de pointer le monde du doigt. Tu savais déjà où tu voulais aller. Et regarde-toi aujourd'hui&nbsp;: de Juvisy à Nancy, de Grigny à Ris-Orangis, de Serris à Montévrain, du luxe jusqu'au royaume enchanté où tu es Manager, tu as fait de ta vie un vrai conte de fées. Intelligente, élégante, déterminée&nbsp;: une vraie princesse, et une vraie Boss en même temps.</p>
-          <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour, et qui t'a demandée en mariage au milieu des mille montgolfières de Turquie. Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à Madagascar… sans jamais oublier ton Tonton Nieu à Annecy.</p>
+          <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour, et qui t'a demandée en mariage au milieu des mille montgolfières de Turquie. Et quel mariage&nbsp;: la mairie de Serris, le jardin de rêve, le château, et votre entrée en dansant&nbsp;! Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à Madagascar… sans jamais oublier ton Tonton Nieu à Annecy.</p>
           <p>Pour tes 37 ans, je te souhaite le meilleur&nbsp;: que tes rêves les plus fous se réalisent et se concrétisent.</p>
           <div class="vœux">
             <span>💖 Une très belle santé</span><span>💞 Beaucoup d'amour avec ton chéri</span><span>👨‍👩‍👧‍👦 Du bonheur en famille</span><span>👯 Tes amis, ta famille de cœur</span>
@@ -916,6 +994,13 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     tch.push(setTimeout(function(){ chute.classList.add('etape3'); confettis(240); },reduit?0:1700));
     dit('<div class="bulle">… Mais refais-moi ce coup-là une seule fois, et c\'est TOI qui sautes ! 😤</div>',3400);
     dit('<div class="bulle d">Promis, princesse. La prochaine fois, je te demande juste de m\'épouser… encore. 🦊</div>',5200); });
+
+  // Soirée au château : l'entrée des mariés
+  var soiree=document.getElementById('soiree'), em=document.getElementById('entree-msg'), be=document.getElementById('btn-entree');
+  be.addEventListener('click',function(){ var on=soiree.classList.toggle('fete');
+    if(on){ em.textContent='🎺 Les cuivres démarrent, le groove de Bruno Mars envahit le château… et les mariés entrent en dansant ! 🕺💃'; be.textContent='🔁 Rejouer l\'entrée'; confettis(200);
+      setTimeout(function(){ if(soiree.classList.contains('fete')) em.textContent='Mention spéciale à Vattana : même sur la piste de danse, il se surpasse. 😎'; },reduit?0:4000); }
+    else { em.textContent='Les invités sont prêts, le DJ aussi…'; be.textContent='🕺 Entrée des mariés'; } });
 
   // Ordres de la BabyBoss
   var ORD=['Tout le monde sourit, c\'est la parade dans 5 minutes ! 🎉','Vattana, porte mes sacs. Merci mon Petit Renard. 🦊🛍️','Réunion à 9 h. Paillettes obligatoires. ✨','Le château doit briller. Même les tours. Surtout les tours. 🏰','Tonton Nieu, prépare le lac d\'Annecy, j\'arrive ! 🚤','Plan d\'action : 1) voyager, 2) shopping, 3) recommencer. ✈️','On ne dit pas « impossible » ici. On dit « magique ». 🪄','Prochaine réunion : au Japon. Je ne discute pas. 🗻'], ordre=document.getElementById('ordre'), no=0;
