@@ -72,17 +72,18 @@ async function ouvrir(mdp){
 var VIDBD='doM_LWo-74A', modeBD=false, bdCharge=false, cadre=null, VIDEO='u8VHc0xL_10', m0=document.getElementById('m0'), mus=document.getElementById('mus');
 var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
 function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.classList.toggle('joue',joue); try{ cadre&&cadre.contentWindow.majSonParent&&cadre.contentWindow.majSonParent(joue); }catch(_){} }
-function joueM(){ veut=true; if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(70); yt.playVideo(); }catch(e){} } } else { m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
-var coupe=false; function coupeM(){ coupe=true; veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
+function joueM(){ veut=true; if(ytPret){ try{ yt.unMute(); yt.setVolume(modeBD?85:70); yt.playVideo(); }catch(e){} } if(!ytOk&&!modeBD){ m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
+var coupe=false; function coupeM(){ coupe=true; veut=false; if(ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
 m0.addEventListener('play',function(){ joue=true; majM(); }); m0.addEventListener('pause',function(){ if(!ytOk){ joue=false; majM(); } });
-var verif=null; function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(!(ytOk&&!joue&&veut)) return; if(modeBD&&ytPret){ try{ yt.unMute(); yt.playVideo(); }catch(_){} return; } secours(); },modeBD?12000:5000); }
+var verif=null; function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(!(ytOk&&!joue&&veut)) return; if(modeBD&&ytPret){ try{ yt.unMute(); yt.playVideo(); }catch(_){} return; } secours(); },5000); }
 mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } coupe=false; joueM(); surveille(); });
-var repliPoca=false;
-function secours(){ if(!ytOk) return; if(modeBD&&ytPret&&!repliPoca){ repliPoca=true; try{ yt.loadVideoById({videoId:VIDEO}); yt.unMute(); yt.playVideo(); return; }catch(_){} } ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
+function secours(){ if(modeBD){ if(ytPret&&!repli){ repli=true; try{ yt.loadVideoById({videoId:VIDEO}); yt.playVideo(); }catch(_){} } return; }
+  if(!ytOk) return; ytOk=false; if(veut) joueM(); }
+var repli=false;
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('yt0',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+  yt=new YT.Player('yt0',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
     events:{onReady:function(){ ytPret=true; if(modeBD&&!bdCharge){ chargeBD(); } else if(veut) joueM(); },
-      onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); clearTimeout(verif); } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+      onStateChange:function(e){ if(e.data===1){ ytOk=true; try{ m0.pause(); }catch(_){} joue=true; majM(); clearTimeout(verif); } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
       onError:secours}}); };
 (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
 setTimeout(function(){ if(!ytPret) secours(); },15000);
@@ -90,26 +91,22 @@ function premier(e){ if(joue||coupe||e.target===mus) return; joueM(); surveille(
 document.addEventListener('pointerdown',premier,true); document.addEventListener('keydown',premier,true);
 // La BD s'ouvre dans un cadre plein écran : le lecteur audio de la page de connexion (qui marche) reste vivant
 // et enchaîne sur « Dancing Queen » au piano. Aucune vidéo visible, seulement la musique.
-function chargeBD(){ bdCharge=true; joue=false; majM(); veut=true;
-  try{ yt.loadVideoById({videoId:VIDBD}); yt.unMute(); yt.setVolume(85); yt.playVideo(); }catch(_){ secours(); } surveille(); }
+function chargeBD(){ bdCharge=true; ytOk=true; try{ m0.pause(); }catch(_){} joue=false; majM(); veut=true;
+  try{ yt.loadVideoById({videoId:VIDBD}); yt.unMute(); yt.setVolume(85); }catch(_){ secours(); } surveille(); }
 window.musiqueBD={ joue:function(){ return joue; },
-  basculer:function(){ if(joue){ coupeM(); return; } coupe=false; if(modeBD&&!bdCharge&&ytOk&&ytPret) chargeBD(); else { joueM(); surveille(); } },
-  toucher:function(){ if(coupe) return; if(modeBD&&!bdCharge&&ytOk&&ytPret){ chargeBD(); return; } if(joue) return; joueM(); surveille(); } };
+  basculer:function(){ if(joue){ coupeM(); return; } coupe=false; if(modeBD&&!bdCharge&&ytPret) chargeBD(); else { joueM(); surveille(); } },
+  toucher:function(){ if(coupe) return; if(modeBD&&!bdCharge&&ytPret){ chargeBD(); return; } if(joue) return; joueM(); surveille(); } };
 function afficher(html, geste){ modeBD=true;
   cadre=document.createElement('iframe'); cadre.setAttribute('title','Lany, la BabyBoss');
   cadre.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;border:0;z-index:50;background:#14123a';
-  if(geste){ coupe=false; if(bdCharge){ veut=true; } else if(ytOk&&ytPret) chargeBD(); else { veut=true; joueM(); surveille(); } }
-  document.body.appendChild(cadre); setTimeout(function(){ cadre.srcdoc=html; },350); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+  cadre.srcdoc=html; document.body.appendChild(cadre); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
   cadre.addEventListener('load',function(){ try{ cadre.contentWindow.focus(); }catch(_){} majM(); });
-}
+  if(geste){ coupe=false; veut=true; try{ m0.pause(); }catch(_){} if(ytPret) chargeBD(); } }
 document.getElementById('f').addEventListener('submit',async function(e){
   e.preventDefault(); var m=document.getElementById('mdp').value.trim().toLowerCase(), err=document.getElementById('err'), b=document.getElementById('boite');
   err.textContent='';
-  // On lance Dancing Queen TOUT DE SUITE, pendant le toucher (avant le déchiffrement qui prend 1 à 2 s sur téléphone).
-  var avant=bdCharge; if(m==='lany'&&ytOk&&ytPret&&!bdCharge){ modeBD=true; coupe=false; chargeBD(); }
   try{ var html=await ouvrir(m); try{ sessionStorage.setItem('lany-bd',m); }catch(_){} afficher(html,true); }
-  catch(x){ if(bdCharge&&!avant){ bdCharge=false; modeBD=false; try{ yt.loadVideoById({videoId:VIDEO}); }catch(_){} }
-    err.textContent='Ce n\'est pas la formule magique, princesse… 😉'; b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue'); }
+  catch(x){ err.textContent='Ce n\'est pas la formule magique, princesse… 😉'; b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue'); }
 });
 (async function(){ try{ var m=sessionStorage.getItem('lany-bd'); if(m) afficher(await ouvrir(m),false); }catch(_){} })();
 </script>
