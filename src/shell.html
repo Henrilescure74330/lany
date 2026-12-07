@@ -12,7 +12,7 @@
 :root{--nuit:#0e1033;--or:#e8c26b;--or-clair:#f7e3a1;--rose:#e05a8a;--sakura:#f6b8cf;--ivoire:#fff8ee;--encre:#16132b;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:radial-gradient(ellipse at 50% 110%,#3b2a7a 0%,transparent 60%),linear-gradient(180deg,#0b0c2a,#1b1d52);color:var(--ivoire);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 110%,#3b2a7a 0%,transparent 60%),linear-gradient(180deg,#0b0c2a,#1b1d52);color:var(--ivoire);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:hidden}
 .boite{width:100%;max-width:430px;text-align:center;position:relative;z-index:2;background:rgba(14,16,51,.78);border:2px solid var(--or);border-radius:22px;padding:30px 20px 24px;box-shadow:0 0 0 6px rgba(232,194,107,.18),0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .couronne{width:70px;margin:0 auto 4px;display:block;animation:flotte 3s ease-in-out infinite}
 @keyframes flotte{50%{transform:translateY(-6px) rotate(-3deg)}}
@@ -34,6 +34,10 @@ button{font:900 17px Nunito,sans-serif;padding:12px 22px;border-radius:999px;bor
 @keyframes tombe{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(200deg)}100%{transform:translate(-20px,112vh) rotate(420deg)}}
 .etoiles i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.6);animation:scint 3s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes scint{50%{opacity:.15}}
+.lecteur{margin:18px auto 0;width:100%;border:1px solid rgba(232,194,107,.6);border-radius:14px;padding:8px;background:rgba(0,0,0,.25)}
+.lt{margin:0 0 6px;font-size:13px;font-weight:700;opacity:1}.lt b{color:var(--or-clair)}#aide{color:var(--sakura)}
+.vw{position:relative;width:100%;height:220px;border-radius:10px;overflow:hidden;background:#000}
+.vw iframe,.vw>div{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.petales i,.couronne{animation:none;display:none}}
 </style>
 </head>
@@ -53,9 +57,9 @@ button{font:900 17px Nunito,sans-serif;padding:12px 22px;border-radius:999px;bor
     <button type="submit">Ouvrir ✨</button>
   </form>
   <p class="erreur" id="err" role="alert"></p>
-  <button class="mus" id="mus" type="button">♪ Musique</button>
   <audio id="m0" loop preload="auto" src="/*MP3C*/"></audio>
-  <div aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none"><div id="yt0"></div></div>
+  <div class="lecteur" id="lecteur"><p class="lt">🎵 <b>Pocahontas au piano</b> · <span id="aide">touche ▶ pour l'écouter</span></p><div class="vw"><div id="yt0"></div></div></div>
+  <button class="mus" id="mus" type="button">♪ Musique</button>
 </div>
 <script>
 var CHIFFRE = /*CHIFFRE*/null;
@@ -71,15 +75,15 @@ function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.
 function joueM(){ veut=true; if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(70); yt.playVideo(); }catch(e){} } } else { m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
 function coupeM(){ veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
 m0.addEventListener('play',function(){ joue=true; majM(); }); m0.addEventListener('pause',function(){ if(!ytOk){ joue=false; majM(); } });
-mus.addEventListener('click',function(){ if(joue) coupeM(); else joueM(); });
-function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
+mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } joueM(); setTimeout(function(){ if(!joue&&ytOk){ var a=document.getElementById('aide'); a.textContent='👉 touche le bouton ▶ rouge sur la vidéo'; a.style.fontWeight='900'; } },1500); });
+function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} var l=document.getElementById('lecteur'); if(l) l.style.display='none'; if(veut) joueM(); }
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('yt0',{width:1,height:1,videoId:VIDEO,playerVars:{autoplay:0,controls:0,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+  yt=new YT.Player('yt0',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
     events:{onReady:function(){ ytPret=true; if(veut) joueM(); },
-      onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+      onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); document.getElementById('aide').textContent='en cours ♪'; } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
       onError:secours}}); };
 (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
-setTimeout(function(){ if(!ytPret) secours(); },9000);
+setTimeout(function(){ if(!ytPret) secours(); },15000);
 var dejaM=false; function premier(e){ if(dejaM||e.target===mus) return; dejaM=true; joueM(); }
 document.addEventListener('pointerdown',premier,true); document.addEventListener('keydown',premier,true);
 function afficher(html, jouer){ try{ yt&&yt.stopVideo(); }catch(_){} try{ m0.pause(); }catch(_){} document.open(); document.write(html); document.close();

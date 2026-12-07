@@ -59,6 +59,16 @@ img{display:block;max-width:100%}
 .defile{margin-top:16px;opacity:.75;font-weight:800;animation:flotte 2s ease-in-out infinite}
 .date-couv{display:inline-block;margin-top:12px;font:700 14px var(--f-texte);letter-spacing:.2em;color:var(--or-clair);border-top:1px solid var(--or);border-bottom:1px solid var(--or);padding:4px 14px}
 
+/* ---------- Lecteur de musique visible (YouTube exige un lecteur visible sur téléphone) ---------- */
+.lecteur{margin:4px auto 16px;width:min(380px,100%);box-sizing:border-box;background:rgba(14,16,51,.75);border:2px solid var(--or);border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.lecteur.appel{animation:appel 1s ease-in-out 3;box-shadow:0 0 0 4px var(--sakura),0 0 30px var(--rose)}
+@keyframes appel{50%{transform:scale(1.04)}}
+.lecteur-t{margin:0 0 8px;font:700 14px/1.4 var(--f-texte);color:var(--ivoire)}
+.lecteur-t b{color:var(--or-clair)}
+#lecteur-aide{color:var(--sakura);font-weight:800}
+.video-wrap{position:relative;width:100%;height:220px;border-radius:10px;overflow:hidden;background:#000}
+.video-wrap iframe,.video-wrap>div{position:absolute;inset:0;width:100%;height:100%}
+
 /* ---------- Chapitres et planches ---------- */
 main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max(12px,env(safe-area-inset-left,0px)) 80px}
 .chap{margin:70px 0}
@@ -323,7 +333,6 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
 <button class="son" id="son" type="button" aria-label="Lancer la musique">🔇</button>
 <audio id="musique" loop preload="auto" src="{{MP3}}"></audio>
-<div aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none"><div id="yt-bd"></div></div>
 <canvas id="confettis" aria-hidden="true"></canvas>
 <div class="petales" aria-hidden="true">
   <i style="--x:5%;--t:14s;--d:0s"></i><i style="--x:18%;--t:17s;--d:-6s"></i><i style="--x:33%;--t:13s;--d:-3s"></i><i style="--x:47%;--t:19s;--d:-11s"></i>
@@ -370,7 +379,11 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <span class="jp" lang="ja">お誕生日おめでとう</span>
       <span class="lao" lang="lo">ສຸກສັນວັນເກີດ</span>
     </div>
-    <div><button class="btn" id="go" type="button">✨ Ouvrir le conte en musique</button></div>
+    <div class="lecteur" id="lecteur">
+      <p class="lecteur-t">🪩 La musique de la Queen&nbsp;: <b>Dancing Queen</b> (ABBA)<br><span id="lecteur-aide">Touche ▶ sur la vidéo pour l'écouter pendant toute la BD</span></p>
+      <div class="video-wrap"><div id="yt-bd"></div></div>
+    </div>
+    <div><button class="btn" id="go" type="button">✨ Ouvrir le conte</button></div>
     <p class="defile">Fais défiler ↓</p>
   </div>
 </header>
@@ -747,7 +760,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <p class="recit haut">Ses contes préférés, ceux qui ont fait d'elle une vraie princesse. Touche-les pour voir ce qu'ils racontent de Lany&nbsp;:</p>
       <div class="contes">
         <button class="conte" type="button" aria-pressed="false" style="--c1:#c9f1f5;--c2:#7fd3e0"><span>🐚</span>La Petite Sirène<small>Comme Ariel, Lany rêve de voir le monde… et elle l'a fait&nbsp;!</small></button>
-        <button class="conte" type="button" aria-pressed="false" style="--c1:#e5f6d9;--c2:#a9d98a"><span>🍃</span>Pocahontas<small>Les couleurs du vent, la liberté, le courage&nbsp;: sa musique, c'est celle de cette BD.</small></button>
+        <button class="conte" type="button" aria-pressed="false" style="--c1:#e5f6d9;--c2:#a9d98a"><span>🍃</span>Pocahontas<small>Les couleurs du vent, la liberté, le courage&nbsp;: c'est sa mélodie au piano qui t'a accueillie à l'entrée de cette BD.</small></button>
         <button class="conte" type="button" aria-pressed="false" style="--c1:#fff1c9;--c2:#f4cf6b"><span>🌹</span>La Belle et la Bête<small>Elle voit le cœur avant tout. (Et elle adore les grandes bibliothèques chics.)</small></button>
         <button class="conte" type="button" aria-pressed="false" style="--c1:#f9dff0;--c2:#efa6cc"><span>🧚</span>La Belle au bois dormant<small>Princesse… mais jamais endormie quand il s'agit de diriger&nbsp;!</small></button>
       </div>
@@ -961,8 +974,8 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     els.forEach(function(el){ io.observe(el); }); } else els.forEach(function(el){ el.classList.add('vu'); });
   setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('vu'); }); },400);
 
-  // Musique : piano « L'air du vent » lu depuis YouTube par un lecteur caché ; secours : ballade originale au piano (MP3 intégré).
-  var VIDEO='u8VHc0xL_10', audio=document.getElementById('musique'), son=document.getElementById('son');
+  // Musique de la BD : « Dancing Queen » (ABBA, clip officiel) dans le lecteur visible de la couverture ; secours : ballade originale au piano (MP3 intégré).
+  var VIDEO='xFrGuyw1V8s', audio=document.getElementById('musique'), son=document.getElementById('son');
   var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
   function maj(){ son.textContent=joue?'🔊':'🔇'; son.classList.toggle('joue',joue); son.setAttribute('aria-label',joue?'Couper la musique':'Lancer la musique'); }
   function jouer(){ veut=true;
@@ -970,21 +983,24 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     else { audio.volume=.8; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } }
   function couper(){ veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } audio.pause(); joue=false; maj(); }
   window.jouerMusique=jouer;
-  son.addEventListener('click',function(){ if(joue) couper(); else jouer(); });
+  function montrerLecteur(){ var l=document.getElementById('lecteur'); if(!l||!ytOk) return; l.scrollIntoView({behavior:reduit?'auto':'smooth',block:'center'});
+    document.getElementById('lecteur-aide').textContent='👉 Touche le bouton ▶ rouge au milieu de la vidéo : la musique continuera pendant toute la BD.';
+    l.classList.remove('appel'); void l.offsetWidth; l.classList.add('appel'); }
+  son.addEventListener('click',function(){ if(joue){ couper(); return; } jouer(); setTimeout(function(){ if(!joue) montrerLecteur(); },1500); });
   audio.addEventListener('play',function(){ joue=true; maj(); }); audio.addEventListener('pause',function(){ if(!ytOk){ joue=false; maj(); } });
-  function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) jouer(); }
+  function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} var l=document.getElementById('lecteur'); if(l) l.style.display='none'; if(veut) jouer(); }
   window.onYouTubeIframeAPIReady=function(){
-    yt=new YT.Player('yt-bd',{width:1,height:1,videoId:VIDEO,playerVars:{autoplay:0,controls:0,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+    yt=new YT.Player('yt-bd',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
       events:{onReady:function(){ ytPret=true; if(veut) jouer(); },
-        onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+        onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); var a=document.getElementById('lecteur-aide'); if(a) a.textContent='♪ En cours : fais défiler, la musique continue.'; } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
         onError:secours}}); };
   // Après le mot de passe, l'API YouTube est déjà chargée par la page de connexion : on crée le lecteur directement.
   (function(){ if(window.YT&&YT.Player){ setTimeout(window.onYouTubeIframeAPIReady,0); return; }
     var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
-  setTimeout(function(){ if(!ytPret) secours(); },9000);
+  setTimeout(function(){ if(!ytPret) secours(); },15000);
   var deja=false; function premier(e){ if(deja||e.target===son) return; deja=true; if(!joue) jouer(); }
   document.addEventListener('pointerdown',premier,true);
-  document.getElementById('go').addEventListener('click',function(){ jouer(); document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); });
+  document.getElementById('go').addEventListener('click',function(){ jouer(); setTimeout(function(){ if(!joue&&ytOk) montrerLecteur(); else document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); },1200); });
 
   // Chemin
   var cm=document.getElementById('chemin-msg');
@@ -1031,7 +1047,9 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
   // Dancing Queen
   var qt=document.getElementById('queen-titre');
-  document.getElementById('btn-queen').addEventListener('click',function(){ soiree.classList.add('fete','queen'); be.textContent='🔁 Rejouer l\'entrée';
+  function lanceQueen(){ if(ytOk&&ytPret&&joue){ try{ yt.seekTo(0); yt.playVideo(); }catch(_){} return; }
+    jouer(); setTimeout(function(){ if(!joue&&ytOk) em.textContent='🎵 Pour entendre Dancing Queen : remonte tout en haut et touche ▶ sur la vidéo, une seule fois. Elle jouera ensuite pendant toute la BD.'; },5000); }
+  document.getElementById('btn-queen').addEventListener('click',function(){ lanceQueen(); soiree.classList.add('fete','queen'); be.textContent='🔁 Rejouer l\'entrée';
     qt.textContent=''; em.textContent='Les premières notes d\'ABBA… et Lany fonce sur la piste. Vattana n\'a même pas eu le temps de poser son verre. 😂';
     setTimeout(function(){ qt.textContent='👑 QUEEN OF THE DANCE FLOOR 👑'; confettis(260); },reduit?0:1200);
     setTimeout(function(){ em.textContent='Sur la piste, elle a 20 ans ; au compteur, 37… et elle a gardé le micro jusqu\'à 4 h du matin. 🎤✨'; },reduit?0:4200); });
