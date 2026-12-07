@@ -213,6 +213,17 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .carte-menu h4{font:400 32px/1 var(--f-script);color:var(--rose-f);margin:0 0 4px}
 .carte-menu .plat{color:var(--encre);background:#fff;border-color:var(--sakura)}
 
+.c-soiree .couronne-q{opacity:0;transform-box:fill-box;transform-origin:center bottom}
+.c-soiree.queen .couronne-q{opacity:1;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.c-soiree.queen .spot{animation:spot .5s steps(2) infinite}
+.queen-titre{font:900 clamp(20px,5vw,30px)/1.1 var(--f-titre);color:var(--or);min-height:34px;margin:8px 0 0;text-shadow:0 0 14px rgba(232,194,107,.6)}
+.c-karaoke{background:radial-gradient(circle at 50% 20%,#5b1a6b,#1a0b2a 75%);color:var(--ivoire);text-align:center}
+.micro{font-size:64px;display:inline-block;animation:flotte 2s ease-in-out infinite}
+.c-karaoke.chante .micro{animation:chante .35s ease-in-out infinite alternate}
+@keyframes chante{from{transform:rotate(-12deg) scale(1)}to{transform:rotate(12deg) scale(1.15)}}
+.ecran-k{background:#0b0716;border:3px solid var(--or);border-radius:12px;padding:10px 12px;margin:10px auto 0;max-width:460px;font:800 17px var(--f-texte);color:#9ff3ff;min-height:52px;text-shadow:0 0 8px rgba(95,198,217,.8)}
+.score-k{font:900 34px var(--f-titre);color:var(--or-clair);margin:8px 0 0}
+
 /* ---------- CH5 : royaume ---------- */
 .c-royaume{background:linear-gradient(180deg,#2a1f6b,#110f3a);color:var(--ivoire);text-align:center}
 .c-royaume svg{width:100%;max-width:720px;margin:0 auto}
@@ -670,13 +681,15 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
         <use href="#table" x="70" y="210"/><use href="#table" x="570" y="210"/><use href="#table" x="50" y="270"/><use href="#table" x="590" y="270"/>
         <g class="maries"><g class="danse">
           <circle cx="296" cy="216" r="12" fill="#f1c9a5" stroke="#16132b" stroke-width="2"/><path d="M283 212 Q285 198 298 200 Q310 202 309 214 L312 236 Q302 222 286 234Z" fill="#1a1414"/>
-          <path d="M284 228 Q296 224 308 228 L322 282 H270Z" fill="#fff" stroke="#16132b" stroke-width="2"/><path d="M286 234 L266 214" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+          <path d="M284 228 Q296 224 308 228 L322 282 H270Z" fill="#fff" stroke="#16132b" stroke-width="2"/>
+          <path class="couronne-q" d="M285 200 l3 -12 6 7 4 -10 4 10 6 -7 3 12z" fill="#e8c26b" stroke="#16132b" stroke-width="1.5"/><path d="M286 234 L266 214" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
           <g class="danse"><circle cx="344" cy="214" r="12" fill="#e3b48c" stroke="#16132b" stroke-width="2"/><path d="M332 210 Q335 199 346 200 Q357 201 356 210Z" fill="#1a1414"/><path d="M335 218 Q344 230 353 218" fill="#3a2a22" opacity=".8"/>
           <path d="M332 228 Q344 224 356 228 L356 268 H332Z" fill="#1f1f26" stroke="#16132b" stroke-width="2"/><path d="M336 268 L332 284 M352 268 L358 284" stroke="#1f1f26" stroke-width="6" stroke-linecap="round"/><path d="M356 234 L376 212" stroke="#1f1f26" stroke-width="7" stroke-linecap="round"/></g></g>
         <g font-size="22" fill="#f7e3a1"><text class="note-m" x="250" y="200">♪</text><text class="note-m b" x="384" y="190">♫</text><text class="note-m c" x="318" y="180">🎺</text></g>
       </svg>
-      <div class="zone-btn"><button class="btn petit" id="btn-entree" type="button">🕺 Entrée des mariés</button></div>
+      <div class="zone-btn"><button class="btn petit" id="btn-entree" type="button">🕺 Entrée des mariés</button><button class="btn petit rose" id="btn-queen" type="button">👑 DJ, mets « Dancing Queen » !</button></div>
       <p class="msg" id="entree-msg" aria-live="polite" style="color:var(--or-clair)">Les invités sont prêts, le DJ aussi…</p>
+      <p class="queen-titre" id="queen-titre" aria-live="polite"></p>
       <div class="carte-menu">
         <h4>Le menu turc</h4>
         <p style="margin:0 0 6px;font-weight:700">Sur chaque table, le menu fait voyager les invités jusqu'en Turquie&nbsp;:</p>
@@ -865,6 +878,18 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   </div>
 </section>
 
+<section class="chap" aria-label="La reine du karaoké" style="margin-top:-50px">
+  <div class="planche">
+    <div class="case c-karaoke s6 revele" id="karaoke">
+      <p class="recit haut">Et il y a un dernier talent caché… pas si caché&nbsp;: Lany est la <b>reine du karaoké</b>. Dans la voiture, sous la douche, au bureau, en vacances&nbsp;: elle chante TOUT le temps. 🎤</p>
+      <span class="micro" aria-hidden="true">🎤</span>
+      <div class="ecran-k" id="ecran-k" aria-live="polite">🎶 Choisis une chanson… (elle les connaît toutes)</div>
+      <p class="score-k" id="score-k">Score&nbsp;: –</p>
+      <div class="zone-btn"><button class="btn petit rose" id="btn-karaoke" type="button">🎤 Lany, au micro&nbsp;!</button></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CH 9 ============ -->
 <section class="chap" aria-labelledby="ch9">
   <h2 id="ch9" class="ch-titre"><span class="ch-num">Chapitre 9</span>La chance de la princesse</h2>
@@ -902,7 +927,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
           <h4>Ma Lany chérie,</h4>
           <p>Joyeux anniversaire, ma BabyBoss&nbsp;!</p>
           <p>Je me souviens encore de toi toute petite, dans mes bras, en train de pointer le monde du doigt. Tu savais déjà où tu voulais aller. Et regarde-toi aujourd'hui&nbsp;: de Juvisy à Nancy, de Grigny à Ris-Orangis, de Serris à Montévrain, du luxe jusqu'au royaume enchanté où tu es Manager, tu as fait de ta vie un vrai conte de fées. Intelligente, élégante, déterminée&nbsp;: une vraie princesse, et une vraie Boss en même temps.</p>
-          <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour, et qui t'a demandée en mariage au milieu des mille montgolfières de Turquie. Et quel mariage&nbsp;: la mairie de Serris, le jardin de rêve, le château, et votre entrée en dansant&nbsp;! Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à Madagascar… sans jamais oublier ton Tonton Nieu à Annecy.</p>
+          <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour, et qui t'a demandée en mariage au milieu des mille montgolfières de Turquie. Et quel mariage&nbsp;: la mairie de Serris, le jardin de rêve, le château, et votre entrée en dansant… avant que tu deviennes la Queen of the Dance Floor&nbsp;! Et continue de chanter, ma reine du karaoké&nbsp;: ta voix met de la joie partout où tu passes. Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à Madagascar… sans jamais oublier ton Tonton Nieu à Annecy.</p>
           <p>Pour tes 37 ans, je te souhaite le meilleur&nbsp;: que tes rêves les plus fous se réalisent et se concrétisent.</p>
           <div class="vœux">
             <span>💖 Une très belle santé</span><span>💞 Beaucoup d'amour avec ton chéri</span><span>👨‍👩‍👧‍👦 Du bonheur en famille</span><span>👯 Tes amis, ta famille de cœur</span>
@@ -1000,7 +1025,22 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   be.addEventListener('click',function(){ var on=soiree.classList.toggle('fete');
     if(on){ em.textContent='🎺 Les cuivres démarrent, le groove de Bruno Mars envahit le château… et les mariés entrent en dansant ! 🕺💃'; be.textContent='🔁 Rejouer l\'entrée'; confettis(200);
       setTimeout(function(){ if(soiree.classList.contains('fete')) em.textContent='Mention spéciale à Vattana : même sur la piste de danse, il se surpasse. 😎'; },reduit?0:4000); }
-    else { em.textContent='Les invités sont prêts, le DJ aussi…'; be.textContent='🕺 Entrée des mariés'; } });
+    else { soiree.classList.remove('queen'); qt.textContent=''; em.textContent='Les invités sont prêts, le DJ aussi…'; be.textContent='🕺 Entrée des mariés'; } });
+
+  // Dancing Queen
+  var qt=document.getElementById('queen-titre');
+  document.getElementById('btn-queen').addEventListener('click',function(){ soiree.classList.add('fete','queen'); be.textContent='🔁 Rejouer l\'entrée';
+    qt.textContent=''; em.textContent='Les premières notes d\'ABBA… et Lany fonce sur la piste. Vattana n\'a même pas eu le temps de poser son verre. 😂';
+    setTimeout(function(){ qt.textContent='👑 QUEEN OF THE DANCE FLOOR 👑'; confettis(260); },reduit?0:1200);
+    setTimeout(function(){ em.textContent='Sur la piste, elle a 20 ans ; au compteur, 37… et elle a gardé le micro jusqu\'à 4 h du matin. 🎤✨'; },reduit?0:4200); });
+
+  // Karaoké
+  var KA=[['🎶 Ballade de princesse… la salle entière pleure. 🥹',92],['🎶 Tube des années 2000 : elle connaît même le couplet que personne ne connaît. 😎',97],['🎶 ABBA, évidemment. La reine reprend sa couronne. 👑',100],['🎶 Duo avec Vattana… il chante faux, elle sauve le duo. 🦊😅',88],['🎶 Chanson thaïe, laotienne ET japonaise : en VO, s\'il vous plaît. 🌏',99],['🎶 Note tenue 14 secondes : les voisins applaudissent (ou protestent). 🔔',100],['🎶 « Encore une dernière ! » … c\'est la 23e dernière. 😂',101]];
+  var nk=0, kar=document.getElementById('karaoke'), ek=document.getElementById('ecran-k'), sk=document.getElementById('score-k');
+  document.getElementById('btn-karaoke').addEventListener('click',function(){ var k=KA[nk%KA.length]; nk++;
+    kar.classList.add('chante'); clearTimeout(kar._t); kar._t=setTimeout(function(){ kar.classList.remove('chante'); },2200);
+    ek.textContent=k[0]; ek.classList.remove('hop'); void ek.offsetWidth; ek.classList.add('hop');
+    sk.textContent='Score : '+k[1]+' / 100'+(k[1]>100?' (le jury, c\'est Tonton Nieu)':''); if(k[1]>=100) confettis(90); });
 
   // Ordres de la BabyBoss
   var ORD=['Tout le monde sourit, c\'est la parade dans 5 minutes ! 🎉','Vattana, porte mes sacs. Merci mon Petit Renard. 🦊🛍️','Réunion à 9 h. Paillettes obligatoires. ✨','Le château doit briller. Même les tours. Surtout les tours. 🏰','Tonton Nieu, prépare le lac d\'Annecy, j\'arrive ! 🚤','Plan d\'action : 1) voyager, 2) shopping, 3) recommencer. ✈️','On ne dit pas « impossible » ici. On dit « magique ». 🪄','Prochaine réunion : au Japon. Je ne discute pas. 🗻'], ordre=document.getElementById('ordre'), no=0;
