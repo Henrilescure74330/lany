@@ -382,6 +382,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <div class="lecteur" id="lecteur">
       <p class="lecteur-t">🪩 La musique de la Queen&nbsp;: <b>Dancing Queen</b> (ABBA)<br><span id="lecteur-aide">Touche ▶ sur la vidéo pour l'écouter pendant toute la BD</span></p>
       <div class="video-wrap"><div id="yt-bd"></div></div>
+      <p class="lecteur-t" style="margin:8px 0 0">Ça ne marche pas&nbsp;? <a id="lien-yt" href="https://www.youtube.com/watch?v=YkLLcIKhJ64" target="_blank" rel="noopener" style="color:var(--or-clair);font-weight:900">Ouvrir Dancing Queen sur YouTube ↗</a></p>
     </div>
     <div><button class="btn" id="go" type="button">✨ Ouvrir le conte</button></div>
     <p class="defile">Fais défiler ↓</p>
@@ -975,7 +976,8 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('vu'); }); },400);
 
   // Musique de la BD : « Dancing Queen » (ABBA, clip officiel) dans le lecteur visible de la couverture ; secours : ballade originale au piano (MP3 intégré).
-  var VIDEO='xFrGuyw1V8s', audio=document.getElementById('musique'), son=document.getElementById('son');
+  // Plusieurs versions de Dancing Queen : si YouTube refuse l'intégration de l'une (erreur 101/150), on passe à la suivante.
+  var VIDS=['YkLLcIKhJ64','BSxDs0F8BFY','xFrGuyw1V8s','nd6PE1JnL50','UGnnsXLSmdY'], iv=0, VIDEO=VIDS[0], audio=document.getElementById('musique'), son=document.getElementById('son');
   var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
   function maj(){ son.textContent=joue?'🔊':'🔇'; son.classList.toggle('joue',joue); son.setAttribute('aria-label',joue?'Couper la musique':'Lancer la musique'); }
   function jouer(){ veut=true;
@@ -990,10 +992,11 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   audio.addEventListener('play',function(){ joue=true; maj(); }); audio.addEventListener('pause',function(){ if(!ytOk){ joue=false; maj(); } });
   function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} var l=document.getElementById('lecteur'); if(l) l.style.display='none'; if(veut) jouer(); }
   window.onYouTubeIframeAPIReady=function(){
-    yt=new YT.Player('yt-bd',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
+    yt=new YT.Player('yt-bd',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,playsinline:1,rel:0},
       events:{onReady:function(){ ytPret=true; if(veut) jouer(); },
         onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); var a=document.getElementById('lecteur-aide'); if(a) a.textContent='♪ En cours : fais défiler, la musique continue.'; } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
-        onError:secours}}); };
+        onError:function(){ iv++; if(iv<VIDS.length){ VIDEO=VIDS[iv]; majLien(); try{ if(veut) yt.loadVideoById(VIDEO); else yt.cueVideoById(VIDEO); }catch(_){ secours(); } } else secours(); }}}); };
+  function majLien(){ var a=document.getElementById('lien-yt'); if(a) a.href='https://www.youtube.com/watch?v='+VIDEO; }
   // Après le mot de passe, l'API YouTube est déjà chargée par la page de connexion : on crée le lecteur directement.
   (function(){ if(window.YT&&YT.Player){ setTimeout(window.onYouTubeIframeAPIReady,0); return; }
     var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
