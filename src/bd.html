@@ -235,6 +235,10 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .c-karaoke .traits span{color:var(--encre);border-color:var(--sakura)}
 .score-k{font:900 34px var(--f-titre);color:var(--or-clair);margin:8px 0 0}
 
+.scene-k{width:100%;max-width:420px;margin:4px auto 0;display:block}
+.c-karaoke.chante .chanteuse{animation:danse .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+.notes-k text{animation:note-m 2.4s ease-out infinite}.notes-k text:nth-child(2){animation-delay:.6s}.notes-k text:nth-child(3){animation-delay:1.2s}.notes-k text:nth-child(4){animation-delay:1.8s}
+
 /* ---------- CH5 : royaume ---------- */
 .c-royaume{background:linear-gradient(180deg,#2a1f6b,#110f3a);color:var(--ivoire);text-align:center}
 .c-royaume svg{width:100%;max-width:720px;margin:0 auto}
@@ -328,10 +332,27 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .multi-fin{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;font-size:18px}
 .fin{text-align:center;font:400 34px var(--f-script);color:var(--or-clair);margin:40px 0 0}
 
+ /* ---------- Finitions : titres, légendes, boutons, couverture ---------- */
+.medaillon{position:relative;width:min(230px,62vw);aspect-ratio:4/4.6;margin:18px auto 8px;border-radius:50%;padding:7px;background:linear-gradient(160deg,#fff4c2,var(--or) 40%,var(--or-f));box-shadow:0 0 0 3px rgba(247,227,161,.35),0 0 50px rgba(232,194,107,.45),0 16px 40px rgba(0,0,0,.5)}
+.medaillon img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--encre)}
+.medaillon .age{position:absolute;right:-6px;bottom:14px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 26px var(--f-titre);color:var(--encre);background:radial-gradient(circle at 35% 30%,#fff4c2,var(--or) 60%,var(--or-f));border:3px solid var(--encre);transform:rotate(-8deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.chateau{opacity:.55}
+.couv-in{margin-bottom:12vh}
+.ch-titre{text-align:left;font-size:clamp(28px,7.6vw,42px);line-height:1.08;margin-bottom:20px}
+.ch-num{font:900 13px/1 var(--f-texte);letter-spacing:.22em;text-transform:uppercase;color:var(--sakura);margin-bottom:10px}
+.recit{text-align:left;border:2px solid var(--encre);border-left-width:2px;border-radius:8px;background:#fffaf0;box-shadow:3px 3px 0 rgba(22,19,43,.16);font:700 15px/1.55 var(--f-texte)}
+.case{border-radius:14px;box-shadow:0 0 0 2px var(--or),0 10px 24px rgba(0,0,0,.35);padding:16px}
+.bulle{font-size:18px}
+.btn.petit{font-size:14px;padding:9px 16px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.zone-btn{gap:8px}
+.msg{font-size:15px}
+.traits span{font-size:13px}
+.couv .btn{margin-top:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}.petales{display:none}}
 </style>
 
 <button class="son" id="son" type="button" aria-label="Lancer la musique">🔇</button>
+<div aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden"><div id="yt-bd"></div></div>
 <audio id="musique" loop preload="auto" src="{{MP3}}"></audio>
 <canvas id="confettis" aria-hidden="true"></canvas>
 <div class="petales" aria-hidden="true">
@@ -373,16 +394,12 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <p class="il-etait">Il était une fois…</p>
     <h1 class="titre">Lany</h1>
     <p class="sous">La BabyBoss · princesse de l'Orient</p>
+    <div class="medaillon"><img src="{{IMG:portrait}}" alt="Portrait de Lany, souriante, rouge à lèvres et boucles d'oreilles en perle"><span class="age">37</span></div>
     <span class="date-couv">7 décembre 2026 · 37 ans</span>
     <div class="voeux-multi">
       <span>Joyeux anniversaire&nbsp;!</span>
       <span class="jp" lang="ja">お誕生日おめでとう</span>
       <span class="lao" lang="lo">ສຸກສັນວັນເກີດ</span>
-    </div>
-    <div class="lecteur" id="lecteur">
-      <p class="lecteur-t">🪩 La musique de la Queen&nbsp;: <b>Dancing Queen</b> (ABBA)<br><span id="lecteur-aide">Touche ▶ sur la vidéo pour l'écouter pendant toute la BD</span></p>
-      <div class="video-wrap"><div id="yt-bd"></div></div>
-      <p class="lecteur-t" style="margin:8px 0 0">Ça ne marche pas&nbsp;? <a id="lien-yt" href="https://www.youtube.com/watch?v=YkLLcIKhJ64" target="_blank" rel="noopener" style="color:var(--or-clair);font-weight:900">Ouvrir Dancing Queen sur YouTube ↗</a></p>
     </div>
     <div><button class="btn" id="go" type="button">✨ Ouvrir le conte</button></div>
     <p class="defile">Fais défiler ↓</p>
@@ -898,7 +915,26 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <div class="case c-karaoke s6 revele" id="karaoke">
       <p class="recit haut">Et il y a un dernier talent caché… pas si caché&nbsp;: Lany est la <b>reine du karaoké</b>. À Grigny, à Serris, à Montévrain, en Normandie, en voiture, sous la douche, en vacances… partout où elle va, elle chante. TOUT le temps. 🎤 Et dans toutes les langues&nbsp;!</p>
       <div class="traits" style="margin-top:8px"><span>🇬🇧 English</span><span>🇫🇷 Français</span><span>🇻🇳 Tiếng Việt</span><span lang="ja">🇯🇵 日本語</span><span lang="th">🇹🇭 ภาษาไทย</span></div>
-      <span class="micro" aria-hidden="true">🎤</span>
+      <svg class="scene-k" viewBox="0 0 360 230" aria-label="Lany chante au micro sous un projecteur, entourée de notes de musique">
+        <defs><radialGradient id="gspot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff4c2" stop-opacity=".85"/><stop offset=".6" stop-color="#e05a8a" stop-opacity=".25"/><stop offset="1" stop-color="#e05a8a" stop-opacity="0"/></radialGradient></defs>
+        <path d="M150 0 L210 0 L300 230 H60Z" fill="url(#gspot)"/>
+        <ellipse cx="180" cy="222" rx="110" ry="10" fill="#000" opacity=".35"/>
+        <g class="chanteuse">
+          <path d="M152 70 Q148 34 180 32 Q214 34 210 72 L216 132 Q198 120 200 98 L162 98 Q164 120 144 134Z" fill="#1a1414" stroke="#16132b" stroke-width="3"/>
+          <circle cx="180" cy="70" r="24" fill="#f1c9a5" stroke="#16132b" stroke-width="3"/>
+          <path d="M158 64 Q170 40 198 50 Q206 58 204 66 Q182 54 160 72Z" fill="#1a1414"/>
+          <path d="M168 68 q5 -5 10 0 M184 68 q5 -5 10 0" stroke="#16132b" stroke-width="2.5" fill="none"/>
+          <ellipse cx="181" cy="83" rx="6" ry="7" fill="#b3122e" stroke="#16132b" stroke-width="1.5"/>
+          <circle cx="157" cy="80" r="4" fill="#fff" stroke="#16132b" stroke-width="1.5"/><circle cx="203" cy="80" r="4" fill="#fff" stroke="#16132b" stroke-width="1.5"/>
+          <path d="M162 152 l4 -14 6 8 4 -12 4 12 6 -8 4 14z" fill="#e8c26b" stroke="#16132b" stroke-width="2" transform="translate(0 -122)"/>
+          <path d="M146 100 Q180 90 214 100 L236 214 H124Z" fill="#e05a8a" stroke="#16132b" stroke-width="3"/>
+          <path d="M150 140 Q180 150 210 140" stroke="#f7e3a1" stroke-width="3" fill="none"/>
+          <path d="M208 108 Q232 104 226 84" stroke="#f1c9a5" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M150 110 Q120 96 112 70" stroke="#f1c9a5" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(-25 222 80)"><rect x="216" y="80" width="12" height="34" rx="5" fill="#2a2c72" stroke="#16132b" stroke-width="2"/><circle cx="222" cy="76" r="10" fill="#c9c9d6" stroke="#16132b" stroke-width="2"/></g>
+        </g>
+        <g class="notes-k" font-size="24" fill="#f7e3a1"><text x="250" y="60">♪</text><text x="280" y="100">♫</text><text x="70" y="90">♪</text><text x="96" y="40">♫</text></g>
+      </svg>
       <div class="ecran-k" id="ecran-k" aria-live="polite">🎶 Choisis une chanson… (elle les connaît toutes)</div>
       <p class="score-k" id="score-k">Score&nbsp;: –</p>
       <div class="zone-btn"><button class="btn petit rose" id="btn-karaoke" type="button">🎤 Lany, au micro&nbsp;!</button></div>
@@ -983,27 +1019,27 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   function jouer(){ veut=true;
     if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(75); yt.playVideo(); }catch(e){} } }
     else { audio.volume=.8; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } }
-  function couper(){ veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } audio.pause(); joue=false; maj(); }
-  window.jouerMusique=jouer;
-  function montrerLecteur(){ var l=document.getElementById('lecteur'); if(!l||!ytOk) return; l.scrollIntoView({behavior:reduit?'auto':'smooth',block:'center'});
-    document.getElementById('lecteur-aide').textContent='👉 Touche le bouton ▶ rouge au milieu de la vidéo : la musique continuera pendant toute la BD.';
-    l.classList.remove('appel'); void l.offsetWidth; l.classList.add('appel'); }
-  son.addEventListener('click',function(){ if(joue){ couper(); return; } jouer(); setTimeout(function(){ if(!joue) montrerLecteur(); },1500); });
+  var coupe=false; function couper(){ coupe=true; veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } audio.pause(); joue=false; maj(); }
+  window.jouerMusique=function(){ jouer(); surveille(); };
+  // Si YouTube ne démarre pas (téléphone qui bloque, vidéo refusée), on passe à la mélodie de secours intégrée.
+  var verif=null; function montrerLecteur(){ if(ytOk&&!joue) secours(); }
+  function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(ytOk&&!joue&&veut) secours(); },7000); }
+  son.addEventListener('click',function(){ if(joue){ couper(); return; } coupe=false; jouer(); surveille(); });
   audio.addEventListener('play',function(){ joue=true; maj(); }); audio.addEventListener('pause',function(){ if(!ytOk){ joue=false; maj(); } });
-  function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} var l=document.getElementById('lecteur'); if(l) l.style.display='none'; if(veut) jouer(); }
+  function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) jouer(); }
   window.onYouTubeIframeAPIReady=function(){
     yt=new YT.Player('yt-bd',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,playsinline:1,rel:0},
       events:{onReady:function(){ ytPret=true; if(veut) jouer(); },
-        onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); var a=document.getElementById('lecteur-aide'); if(a) a.textContent='♪ En cours : fais défiler, la musique continue.'; } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+        onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); clearTimeout(verif); } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
         onError:function(){ iv++; if(iv<VIDS.length){ VIDEO=VIDS[iv]; majLien(); try{ if(veut) yt.loadVideoById(VIDEO); else yt.cueVideoById(VIDEO); }catch(_){ secours(); } } else secours(); }}}); };
-  function majLien(){ var a=document.getElementById('lien-yt'); if(a) a.href='https://www.youtube.com/watch?v='+VIDEO; }
+  function majLien(){}
   // Après le mot de passe, l'API YouTube est déjà chargée par la page de connexion : on crée le lecteur directement.
   (function(){ if(window.YT&&YT.Player){ setTimeout(window.onYouTubeIframeAPIReady,0); return; }
     var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
   setTimeout(function(){ if(!ytPret) secours(); },15000);
-  var deja=false; function premier(e){ if(deja||e.target===son) return; deja=true; if(!joue) jouer(); }
+  function premier(e){ if(joue||coupe||e.target===son) return; jouer(); surveille(); }
   document.addEventListener('pointerdown',premier,true);
-  document.getElementById('go').addEventListener('click',function(){ jouer(); setTimeout(function(){ if(!joue&&ytOk) montrerLecteur(); else document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); },1200); });
+  document.getElementById('go').addEventListener('click',function(){ if(!joue){ jouer(); surveille(); } document.getElementById('ch1').scrollIntoView({behavior:reduit?'auto':'smooth'}); });
 
   // Chemin
   var cm=document.getElementById('chemin-msg');
@@ -1051,7 +1087,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   // Dancing Queen
   var qt=document.getElementById('queen-titre');
   function lanceQueen(){ if(ytOk&&ytPret&&joue){ try{ yt.seekTo(0); yt.playVideo(); }catch(_){} return; }
-    jouer(); setTimeout(function(){ if(!joue&&ytOk) em.textContent='🎵 Pour entendre Dancing Queen : remonte tout en haut et touche ▶ sur la vidéo, une seule fois. Elle jouera ensuite pendant toute la BD.'; },5000); }
+    jouer(); surveille(); }
   document.getElementById('btn-queen').addEventListener('click',function(){ lanceQueen(); soiree.classList.add('fete','queen'); be.textContent='🔁 Rejouer l\'entrée';
     qt.textContent=''; em.textContent='Les premières notes d\'ABBA… et Lany fonce sur la piste. Vattana n\'a même pas eu le temps de poser son verre. 😂';
     setTimeout(function(){ qt.textContent='👑 QUEEN OF THE DANCE FLOOR 👑'; confettis(260); },reduit?0:1200);

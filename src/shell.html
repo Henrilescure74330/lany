@@ -58,7 +58,7 @@ button{font:900 17px Nunito,sans-serif;padding:12px 22px;border-radius:999px;bor
   </form>
   <p class="erreur" id="err" role="alert"></p>
   <audio id="m0" loop preload="auto" src="/*MP3C*/"></audio>
-  <div class="lecteur" id="lecteur"><p class="lt">🎵 <b>Pocahontas au piano</b> · <span id="aide">touche ▶ pour l'écouter</span></p><div class="vw"><div id="yt0"></div></div></div>
+  <div aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden"><div id="yt0"></div></div>
   <button class="mus" id="mus" type="button">♪ Musique</button>
 </div>
 <script>
@@ -73,18 +73,19 @@ var VIDEO='u8VHc0xL_10', m0=document.getElementById('m0'), mus=document.getEleme
 var yt=null, ytPret=false, ytOk=true, veut=false, joue=false;
 function majM(){ mus.textContent=joue?'♪ Musique en cours':'♪ Musique'; mus.classList.toggle('joue',joue); }
 function joueM(){ veut=true; if(ytOk){ if(ytPret){ try{ yt.unMute(); yt.setVolume(70); yt.playVideo(); }catch(e){} } } else { m0.volume=.8; var p=m0.play(); if(p&&p.catch) p.catch(function(){}); } }
-function coupeM(){ veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
+var coupe=false; function coupeM(){ coupe=true; veut=false; if(ytOk&&ytPret){ try{ yt.pauseVideo(); }catch(e){} } m0.pause(); joue=false; majM(); }
 m0.addEventListener('play',function(){ joue=true; majM(); }); m0.addEventListener('pause',function(){ if(!ytOk){ joue=false; majM(); } });
-mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } joueM(); setTimeout(function(){ if(!joue&&ytOk){ var a=document.getElementById('aide'); a.textContent='👉 touche le bouton ▶ rouge sur la vidéo'; a.style.fontWeight='900'; } },1500); });
-function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} var l=document.getElementById('lecteur'); if(l) l.style.display='none'; if(veut) joueM(); }
+var verif=null; function surveille(){ clearTimeout(verif); verif=setTimeout(function(){ if(ytOk&&!joue&&veut) secours(); },5000); }
+mus.addEventListener('click',function(){ if(joue){ coupeM(); return; } coupe=false; joueM(); surveille(); });
+function secours(){ if(!ytOk) return; ytOk=false; try{ yt&&yt.destroy(); }catch(e){} if(veut) joueM(); }
 window.onYouTubeIframeAPIReady=function(){
   yt=new YT.Player('yt0',{width:'100%',height:'100%',videoId:VIDEO,playerVars:{autoplay:0,controls:1,loop:1,playlist:VIDEO,playsinline:1,rel:0},
     events:{onReady:function(){ ytPret=true; if(veut) joueM(); },
-      onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); document.getElementById('aide').textContent='en cours ♪'; } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
+      onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; majM(); clearTimeout(verif); } else if(e.data===2){ joue=false; majM(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
       onError:secours}}); };
 (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
 setTimeout(function(){ if(!ytPret) secours(); },15000);
-var dejaM=false; function premier(e){ if(dejaM||e.target===mus) return; dejaM=true; joueM(); }
+function premier(e){ if(joue||coupe||e.target===mus) return; joueM(); surveille(); }
 document.addEventListener('pointerdown',premier,true); document.addEventListener('keydown',premier,true);
 function afficher(html, jouer){ try{ yt&&yt.stopVideo(); }catch(_){} try{ m0.pause(); }catch(_){} document.open(); document.write(html); document.close();
   if(jouer) setTimeout(function(){ if(window.jouerMusique) window.jouerMusique(); },300); }
