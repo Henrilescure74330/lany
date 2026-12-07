@@ -262,12 +262,27 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .tampons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
 .tampon{position:relative;border:2px dashed rgba(247,227,161,.55);border-radius:12px;background:rgba(255,255,255,.05);padding:10px 6px;text-align:center;font-weight:800;font-size:13px;min-height:84px}
 .tampon .f{font-size:28px;display:block}
+.tampon.coeur{grid-column:1/-1;border:2px solid #f7b6cf;background:linear-gradient(135deg,rgba(199,40,61,.28),rgba(247,182,207,.18));font-size:17px;padding:14px 8px;box-shadow:0 0 24px rgba(247,182,207,.35)}
+.tampon.coeur .f{font-size:40px}
+.tampon .cc{display:block;font:800 11px var(--f-texte);letter-spacing:.14em;text-transform:uppercase;color:#f7b6cf;margin-bottom:4px}
 .tampon .encre{position:absolute;inset:6px;display:grid;place-items:center;border:3px solid var(--c,#e05a8a);color:var(--c,#e05a8a);border-radius:50%;font:900 11px var(--f-texte);letter-spacing:.08em;text-transform:uppercase;
   transform:rotate(-14deg) scale(2);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;background:rgba(255,248,238,.92);text-align:center;line-height:1.2;padding:4px}
 .tampon.fait .encre{opacity:1;transform:rotate(-14deg) scale(1)}
 .compteur{font:900 16px var(--f-texte);color:var(--or-clair);text-align:center;margin-top:10px}
 .c-japon{background:linear-gradient(180deg,#bfe4ff 0%,#ffe1ec 70%,#fff 100%);text-align:center;padding-bottom:12px}
 .c-japon svg{width:100%;max-width:760px;margin:0 auto}
+.c-mbs{background:linear-gradient(180deg,#2a2c72,#e86a8e 70%,#ffc98a);text-align:center;padding-bottom:12px;color:#fff}
+.c-mbs svg{width:100%;max-width:760px;margin:0 auto;display:block;border-radius:10px}
+.c-mbs .recit{background:rgba(255,255,255,.92);color:var(--encre)}
+.c-mbs .jp-titre{color:#fff}
+.c-mbs .mbs-nage{animation:mbsnage 4s ease-in-out infinite alternate}
+.c-mbs .mbs-eau{animation:mbseau 2.4s ease-in-out infinite alternate}
+.c-mbs .mbs-etoiles{animation:mbsscint 2.6s ease-in-out infinite alternate}
+@keyframes mbsnage{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@keyframes mbseau{from{opacity:.75}to{opacity:1}}
+@keyframes mbsscint{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.c-mbs .mbs-nage,.c-mbs .mbs-eau,.c-mbs .mbs-etoiles{animation:none}}
+.tampon.coeur .encre{inset:auto;width:118px;height:118px;left:calc(50% - 59px);top:calc(50% - 59px)}
 .c-japon .shink{animation:file 6s linear infinite}
 @keyframes file{from{transform:translateX(-520px)}to{transform:translateX(920px)}}
 .c-japon .nuage{animation:derive 18s linear infinite}
@@ -812,7 +827,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <div class="passeport-tete"><span style="font-size:34px" aria-hidden="true">🛂</span><b>Passeport de Lany</b></div>
       <p class="recit haut">Avec ses amies, sa famille, et surtout avec son chéri, Lany a fait le tour du monde. Tamponne chaque pays&nbsp;!</p>
       <div class="tampons" id="tampons"></div>
-      <p class="compteur" id="compteur" aria-live="polite">0 tampon sur 17</p>
+      <p class="compteur" id="compteur" aria-live="polite">0 tampon</p>
     </div>
     <div class="case c-japon s6 revele">
       <svg viewBox="0 0 760 260" aria-label="Le mont Fuji enneigé, un torii rouge, des cerisiers en fleurs et un train à grande vitesse qui passe">
@@ -830,7 +845,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
         <rect x="0" y="244" width="760" height="4" fill="#16132b"/>
       </svg>
       <p class="jp-titre" lang="ja">日本 · 富士山</p>
-      <p class="recit">Le Japon, son coup de cœur&nbsp;: le Shinkansen à 300&nbsp;km/h, le Fuji derrière la vitre, un bento sur les genoux. La princesse de l'Orient est chez elle.</p>
+      <p class="recit">Le Japon, son pays coup de cœur, celui qu'elle adore plus que tout&nbsp;: le Shinkansen à 300&nbsp;km/h, le Fuji derrière la vitre, un bento sur les genoux. La princesse de l'Orient est chez elle.</p>
     </div>
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:shinkansen}}" alt="Lany dans le Shinkansen, baguettes à la main devant un bento, avec le mont Fuji par la fenêtre" loading="lazy">
@@ -847,6 +862,32 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <span class="cadre-or"></span>
       <figcaption>Onsen, cascade et yukata&nbsp;: la princesse et son Petit Renard en mode zen. ♨️</figcaption>
     </figure>
+    <div class="case c-mbs s6 revele">
+      <svg viewBox="0 0 760 340" aria-label="Le Marina Bay Sands de Singapour au coucher du soleil : trois tours surmontées d'un toit en forme de bateau, avec la piscine à débordement tout en haut où nagent Lany et Vattana">
+        <defs><linearGradient id="mbs-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c72"/><stop offset=".55" stop-color="#e86a8e"/><stop offset="1" stop-color="#ffc98a"/></linearGradient>
+          <linearGradient id="mbs-eau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fd3e8"/><stop offset=".5" stop-color="#9af0ff"/><stop offset="1" stop-color="#4fd3e8"/></linearGradient></defs>
+        <rect width="760" height="340" fill="url(#mbs-ciel)"/>
+        <g fill="#fff" class="mbs-etoiles"><circle cx="60" cy="30" r="2"/><circle cx="160" cy="60" r="1.6"/><circle cx="700" cy="40" r="2"/><circle cx="600" cy="22" r="1.5"/><circle cx="420" cy="18" r="1.6"/></g>
+        <circle cx="640" cy="200" r="38" fill="#ffd27a" opacity=".85"/>
+        <g fill="#3a2f6e" opacity=".75"><rect x="10" y="230" width="40" height="70"/><rect x="56" y="210" width="34" height="90"/><rect x="96" y="240" width="46" height="60"/><rect x="600" y="236" width="40" height="64"/><rect x="646" y="214" width="30" height="86"/><rect x="684" y="244" width="66" height="56"/></g>
+        <g stroke="#16132b" stroke-width="3" stroke-linejoin="round">
+          <path d="M218 300 L232 118 H284 L292 300Z" fill="#e9e4f4"/><path d="M342 300 L352 118 H404 L416 300Z" fill="#e9e4f4"/><path d="M466 300 L474 118 H526 L540 300Z" fill="#e9e4f4"/>
+          <path d="M180 104 Q190 96 210 96 H560 Q600 96 616 112 L600 118 H196Z" fill="#f7f3ff"/>
+        </g>
+        <g stroke="#cfc6e6" stroke-width="2"><path d="M240 140 H282 M240 170 H284 M238 200 H286 M236 230 H288 M234 260 H290"/><path d="M358 140 H400 M358 170 H402 M356 200 H404 M354 230 H408 M352 260 H410"/><path d="M478 140 H522 M478 170 H526 M478 200 H528 M476 230 H532 M476 260 H534"/></g>
+        <rect class="mbs-eau" x="214" y="88" width="372" height="10" rx="2" fill="url(#mbs-eau)" stroke="#16132b" stroke-width="2"/>
+        <g class="mbs-nage">
+          <g transform="translate(372 86)"><path d="M-9 2 Q-12 -10 0 -12 Q12 -10 9 2 Q9 9 13 14 L-13 14 Q-9 9 -9 2Z" fill="#1a1428"/><circle cx="0" cy="-2" r="7" fill="#f3c9a3" stroke="#16132b" stroke-width="1.5"/><path d="M-5 -10 L-3 -15 L0 -11 L3 -15 L5 -10Z" fill="#f4d27a" stroke="#16132b" stroke-width="1"/><path d="M-6 6 Q-14 0 -16 -6" stroke="#f3c9a3" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(398 86)"><circle cx="0" cy="-2" r="7.5" fill="#e8b88f" stroke="#16132b" stroke-width="1.5"/><path d="M-7 -5 Q0 -13 7 -5 Q0 -8 -7 -5Z" fill="#1a1428"/><path d="M6 6 Q14 0 16 -6" stroke="#e8b88f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <text x="385" y="64" text-anchor="middle" font-size="16">💕</text>
+        </g>
+        <text x="586" y="80" font-size="13" font-weight="800" fill="#fff">57e étage</text>
+        <rect x="0" y="300" width="760" height="40" fill="#1f3a6e"/>
+        <g class="mbs-reflet" stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M250 312 H290 M370 320 H420 M480 312 H530 M610 326 H660"/></g>
+      </svg>
+      <p class="jp-titre">Singapour · Marina Bay Sands 🏨</p>
+      <p class="recit">Une nuit au Marina Bay Sands&nbsp;! Lany et Vattana ont plongé dans la piscine du «&nbsp;bateau&nbsp;», posée tout en haut des trois tours, à 57 étages au-dessus de la ville. La princesse nage au bord du ciel, le Petit Renard fait des ronds dans l'eau… Bref, un petit entraînement pour la future piscine de Montévrain. 😉🏊‍♀️</p>
+    </div>
   </div>
 </section>
 
@@ -1136,11 +1177,11 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   document.querySelectorAll('.conte').forEach(function(c){ c.addEventListener('click',function(){ c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'); }); });
 
   // Passeport
-  var PAYS=[['🇯🇵','Japon','#c7283d'],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
+  var PAYS=[['🇯🇵','Japon','#c7283d',1],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour 🏨🏊‍♀️','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
             ['🇪🇸','Espagne','#c7283d'],['🏝️','Baléares','#1a9aa0'],['💃','Andalousie','#e05a8a'],['🇲🇦','Marrakech','#b5402a'],['🇨🇿','Tchéquie','#2a4bb0'],['🇹🇷','Turquie 🎈💍','#c7283d'],['🏔️','Annecy (Tonton Nieu)','#a8325e'],['🌍','Et tant d\'autres…','#b48a2c']];
-  var tp=document.getElementById('tampons'), cpt=document.getElementById('compteur'), nt=0;
-  PAYS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='tampon'; b.style.setProperty('--c',p[2]);
-    b.innerHTML='<span class="f">'+p[0]+'</span>'+p[1]+'<span class="encre">Lany<br>✓ '+p[1]+'</span>'; b.setAttribute('aria-label','Tamponner : '+p[1]);
+  var tp=document.getElementById('tampons'), cpt=document.getElementById('compteur'), nt=0; cpt.textContent='0 tampon sur '+PAYS.length;
+  PAYS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='tampon'+(p[3]?' coeur':''); b.style.setProperty('--c',p[2]);
+    b.innerHTML=(p[3]?'<span class="cc">💖 Pays coup de cœur</span>':'')+'<span class="f">'+p[0]+'</span>'+p[1]+(p[3]?' 🌸🗻':'')+'<span class="encre">Lany<br>'+(p[3]?'💖 ':'✓ ')+p[1]+'</span>'; b.setAttribute('aria-label','Tamponner : '+p[1]);
     b.addEventListener('click',function(){ if(b.classList.contains('fait')) return; b.classList.add('fait'); nt++;
       cpt.textContent=nt===PAYS.length?'🌏 '+PAYS.length+' sur '+PAYS.length+' : Lany, globe-trotteuse VIP ! Prochaine destination ?':nt+' tampon'+(nt>1?'s':'')+' sur '+PAYS.length;
       if(nt===PAYS.length) confettis(200); });
