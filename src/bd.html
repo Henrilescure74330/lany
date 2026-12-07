@@ -739,7 +739,9 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       events:{onReady:function(){ ytPret=true; if(veut) jouer(); },
         onStateChange:function(e){ if(!ytOk) return; if(e.data===1){ joue=true; maj(); } else if(e.data===2){ joue=false; maj(); } else if(e.data===0){ yt.seekTo(0); yt.playVideo(); } },
         onError:secours}}); };
-  (function(){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
+  // Après le mot de passe, l'API YouTube est déjà chargée par la page de connexion : on crée le lecteur directement.
+  (function(){ if(window.YT&&YT.Player){ setTimeout(window.onYouTubeIframeAPIReady,0); return; }
+    var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true; sc.onerror=secours; document.head.appendChild(sc); })();
   setTimeout(function(){ if(!ytPret) secours(); },9000);
   var deja=false; function premier(e){ if(deja||e.target===son) return; deja=true; if(!joue) jouer(); }
   document.addEventListener('pointerdown',premier,true);
