@@ -124,6 +124,13 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
 /* ---------- CH2 : le chemin ---------- */
 .c-chemin{background:linear-gradient(180deg,#fff7ea,#f6e4c8)}
+.choix-musique{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:10px auto 14px;font-weight:800;color:var(--or-clair)}
+.choix-musique button{border:2px solid var(--or);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:7px 14px;font:800 14px var(--f-texte);cursor:pointer}
+.choix-musique button.actif{background:var(--or);color:var(--encre)}
+.choix-musique.clair{color:var(--encre)}
+.choix-musique.clair button{background:#fff}
+.choix-musique.clair button.actif{background:var(--or)}
+
 .galerie{background:linear-gradient(180deg,#fffaf0,#fdeef4);padding:14px}
 .gal-titre{font:700 22px var(--f-titre);color:var(--encre);margin:0 0 10px;text-align:center}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -418,6 +425,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <p class="sous">La BabyBoss · princesse de l'Orient</p>
     <div class="medaillon"><img src="{{IMG:portrait-queen}}" alt="Lany, Queen of the Dance Floor, éclate de rire en robe à paillettes sur la piste de danse"><span class="age">37</span></div>
     <span class="date-couv">7 décembre 2026 · 37 ans</span>
+    <div class="choix-musique" role="group" aria-label="Choisis ta musique"><span>🎵 Ta musique&nbsp;:</span><button type="button" data-v="doM_LWo-74A" class="actif">💃 Dancing Queen</button><button type="button" data-v="X9NVS5-jAbE">🏡 Feels like home</button></div>
     <div class="voeux-multi">
       <span>Joyeux anniversaire&nbsp;!</span>
       <span class="jp" lang="ja">お誕生日おめでとう</span>
@@ -727,6 +735,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     </figure>
     <div class="case galerie s6 revele">
       <p class="gal-titre">💑 La princesse et son Petit Renard</p>
+    <div class="choix-musique clair" aria-label="Choisis ta musique"><span>🎵 Ta musique&nbsp;:</span><button type="button" data-v="doM_LWo-74A" class="actif">💃 Dancing Queen</button><button type="button" data-v="X9NVS5-jAbE">🏡 Feels like home</button></div>
       <div class="gal">
         <figure><img src="{{IMG:c-b10}}" alt="Lany et Vattana tout en blanc, souriants" loading="lazy"><figcaption>Des années plus tard, toujours la même tendresse. Le vrai luxe, c'est un amour qui ne s'use pas. ✨</figcaption></figure>
         <figure><img src="{{IMG:c-coucher}}" alt="Lany et Vattana s'embrassent en silhouette au coucher du soleil, au-dessus d'un lac" loading="lazy"><figcaption>Le soleil se couche sur le lac, et vous, vous restez. Que chaque fin de journée vous trouve comme ça&nbsp;: ensemble. 🌅</figcaption></figure>
@@ -1120,6 +1129,8 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     window.majSonParent=function(j){ son.textContent=j?'🔊':'🔇'; son.classList.toggle('joue',j); son.setAttribute('aria-label',j?'Couper la musique':'Lancer la musique'); };
     window.majSonParent(P.joue());
     son.addEventListener('click',function(){ P.basculer(); });
+    document.querySelectorAll('.choix-musique button').forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var v=b.dataset.v;
+      document.querySelectorAll('.choix-musique button').forEach(function(x){ x.classList.toggle('actif',x.dataset.v===v); }); if(P.choisir) P.choisir(v); }); });
     ['pointerup','touchend','click','keydown'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target!==son) P.toucher(); },true); });
   } else {
   var VIDS=['xFrGuyw1V8s','YkLLcIKhJ64','BSxDs0F8BFY','nd6PE1JnL50','UGnnsXLSmdY'], iv=0, VIDEO=VIDS[0], audio=document.getElementById('musique'), son=document.getElementById('son');

@@ -95,7 +95,9 @@ function chargeBD(){ bdCharge=true; ytOk=true; try{ m0.pause(); }catch(_){} joue
   try{ yt.loadVideoById({videoId:VIDBD}); yt.unMute(); yt.setVolume(85); }catch(_){ secours(); } surveille(); }
 window.musiqueBD={ joue:function(){ return joue; },
   basculer:function(){ if(joue){ coupeM(); return; } coupe=false; if(modeBD&&!bdCharge&&ytPret) chargeBD(); else { joueM(); surveille(); } },
-  toucher:function(){ if(coupe) return; if(modeBD&&!bdCharge&&ytPret){ chargeBD(); return; } if(joue) return; joueM(); surveille(); } };
+  toucher:function(){ if(coupe) return; if(modeBD&&!bdCharge&&ytPret){ chargeBD(); return; } if(joue) return; joueM(); surveille(); },
+  // Choix de la musique au toucher (Dancing Queen par défaut, Feels like home au choix)
+  choisir:function(id){ coupe=false; veut=true; if(!ytPret) return; bdCharge=true; joue=false; majM(); try{ yt.loadVideoById({videoId:id}); yt.unMute(); yt.setVolume(85); yt.playVideo(); }catch(_){} surveille(); } };
 function afficher(html, geste){ modeBD=true;
   cadre=document.createElement('iframe'); cadre.setAttribute('title','Lany, la BabyBoss');
   cadre.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;border:0;z-index:50;background:#14123a';
