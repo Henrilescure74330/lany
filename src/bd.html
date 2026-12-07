@@ -1137,7 +1137,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
   // Passeport
   var PAYS=[['🇯🇵','Japon','#c7283d'],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
-            ['🇪🇸','Espagne','#c7283d'],['🏝️','Baléares','#1a9aa0'],['💃','Andalousie','#e05a8a'],['🇲🇬','Madagascar','#2f8a3a'],['🇲🇦','Marrakech','#b5402a'],['🇨🇿','Tchéquie','#2a4bb0'],['🇹🇷','Turquie 🎈💍','#c7283d'],['🏔️','Annecy (Tonton Nieu)','#a8325e'],['🌍','Et tant d\'autres…','#b48a2c']];
+            ['🇪🇸','Espagne','#c7283d'],['🏝️','Baléares','#1a9aa0'],['💃','Andalousie','#e05a8a'],['🇲🇦','Marrakech','#b5402a'],['🇨🇿','Tchéquie','#2a4bb0'],['🇹🇷','Turquie 🎈💍','#c7283d'],['🏔️','Annecy (Tonton Nieu)','#a8325e'],['🌍','Et tant d\'autres…','#b48a2c']];
   var tp=document.getElementById('tampons'), cpt=document.getElementById('compteur'), nt=0;
   PAYS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='tampon'; b.style.setProperty('--c',p[2]);
     b.innerHTML='<span class="f">'+p[0]+'</span>'+p[1]+'<span class="encre">Lany<br>✓ '+p[1]+'</span>'; b.setAttribute('aria-label','Tamponner : '+p[1]);
