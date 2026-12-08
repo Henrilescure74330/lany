@@ -5,6 +5,9 @@ bd = open(os.path.join(d, 'bd.html'), encoding='utf-8').read()
 for n in set(re.findall(r'\{\{IMG:([a-z0-9-]+)\}\}', bd)):
     b = base64.b64encode(open(os.path.join(d, n + '.jpg'), 'rb').read()).decode()
     bd = bd.replace('{{IMG:%s}}' % n, 'data:image/jpeg;base64,' + b)
+for n in set(re.findall(r'\{\{MP4:([a-z0-9-]+)\}\}', bd)):
+    b = base64.b64encode(open(os.path.join(d, n + '.mp4'), 'rb').read()).decode()
+    bd = bd.replace('{{MP4:%s}}' % n, 'data:video/mp4;base64,' + b)
 bd = bd.replace('{{MP3}}', 'data:audio/mpeg;base64,' + base64.b64encode(open(os.path.join(d, 'musique.mp3'), 'rb').read()).decode())
 assert '{{' not in bd
 open(sys.argv[1], 'w', encoding='utf-8').write(bd)
