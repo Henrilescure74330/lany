@@ -123,7 +123,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 .traits span{background:#fff;border:2px solid var(--jade);border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px}
 
 /* ---------- CH2 : le chemin ---------- */
-.luge{position:relative}.luge-badge{position:absolute;top:12px;left:12px;background:#c7283d;color:#fff;font:900 12px Nunito,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.05em;animation:clignote 1.2s ease-in-out infinite;z-index:2}@keyframes clignote{50%{opacity:.45}}
+.luge{display:flex;flex-direction:column;gap:10px;padding:12px;background:#16132b;min-height:0}.luge-haut{display:flex;justify-content:flex-start}.luge-badge{background:#c7283d;color:#fff;font:900 12px Nunito,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.05em;animation:clignote 1.2s ease-in-out infinite}@keyframes clignote{50%{opacity:.45}}.luge video{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000;border-radius:10px;border:2px solid var(--or);cursor:pointer}.luge-son{align-self:center;font:900 16px Nunito,sans-serif;color:#16132b;background:var(--or);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 3px 0 #8a6a1c}.luge-son[aria-pressed=true]{background:#c7283d;color:#fff;box-shadow:0 3px 0 #6d1220}.luge figcaption{color:var(--ivoire);font-weight:800;font-size:14.5px;line-height:1.45;border:1px solid var(--or);border-radius:10px;padding:9px 12px}
 .c-chemin{background:linear-gradient(180deg,#fff7ea,#f6e4c8)}
 .choix-musique{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:10px auto 14px;font-weight:800;color:var(--or-clair)}
 .choix-musique button{border:2px solid var(--or);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:7px 14px;font:800 14px var(--f-texte);cursor:pointer}
@@ -970,10 +970,10 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
         <figure><img src="{{IMG:c-b04}}" alt="Vattana fait une pause goûter assis sur un rocher en montagne" loading="lazy"><figcaption>Une pause au sommet, le souffle court et le cœur plein. Les plus beaux chemins se font à deux. ⛰️</figcaption></figure>
       </div>
     </div>
-    <figure class="case photo s6 revele luge" style="margin:0">
-      <video src="{{MP4:luge}}" autoplay muted loop playsinline preload="auto" aria-label="Lany dévale une piste enneigée en luge à toute vitesse" style="display:block;width:100%;max-height:70vh;object-fit:contain;background:#16132b"></video>
-      <span class="cadre-or"></span>
-      <span class="luge-badge">🔴 EN DIRECT · PISTE NOIRE</span>
+    <figure class="case s6 revele luge" style="margin:0">
+      <div class="luge-haut"><span class="luge-badge">🔴 EN DIRECT · PISTE NOIRE</span></div>
+      <video id="luge-video" src="{{MP4:luge}}" autoplay muted loop playsinline preload="auto" aria-label="Lany dévale une piste enneigée en luge à toute vitesse"></video>
+      <button type="button" id="luge-son" class="luge-son" aria-pressed="false">🔊 Écouter Lany</button>
       <figcaption><b>BabyBoss Extrême 🛷💨</b> Descente de luge à toute vitesse, telle une BabyBoss sponsorisée par Red Bull&nbsp;: piste noire, 10<sup>e</sup>&nbsp;Dan du Semnoz, Annecy. Flashée à 200&nbsp;km/h&nbsp;! Plus rapide qu'une marmotte en furie, plus rapide que Candide Thovex, le skieur de l'extrême. Les marmottes ont applaudi, et la piste a demandé un autographe. Freiner&nbsp;? Une BabyBoss ne freine pas, elle <i>négocie</i> les virages. 😂🏆</figcaption>
     </figure>
     <div class="case c-annecy s6 revele">
@@ -1155,7 +1155,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     son.addEventListener('click',function(){ P.basculer(); });
     document.querySelectorAll('.choix-musique button').forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var v=b.dataset.v;
       document.querySelectorAll('.choix-musique button').forEach(function(x){ x.classList.toggle('actif',x.dataset.v===v); }); if(P.choisir) P.choisir(v); }); });
-    ['pointerup','touchend','click','keydown'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target!==son) P.toucher(); },true); });
+    ['pointerup','touchend','click','keydown'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target!==son&&!(e.target.closest&&e.target.closest('.luge'))) P.toucher(); },true); });
   } else {
   var VIDS=['xFrGuyw1V8s','YkLLcIKhJ64','BSxDs0F8BFY','nd6PE1JnL50','UGnnsXLSmdY'], iv=0, VIDEO=VIDS[0], audio=document.getElementById('musique'), son=document.getElementById('son');
   var yt=null, ytPret=false, ytOk=true, veut=false, joue=false, ytJoue=false, ytFini=false;
@@ -1340,3 +1340,17 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     if(parts.length) requestAnimationFrame(boucle); else { anim=false; cx.clearRect(0,0,cv.width,cv.height); } }
 })();
 </script>
+<script>
+(function(){
+  var v=document.getElementById('luge-video'), bt=document.getElementById('luge-son'); if(!v||!bt) return;
+  function P(){ try{ if(window.parent!==window&&parent.musiqueBD) return parent.musiqueBD; }catch(_){} return null; }
+  var avecSon=false;
+  function sonOn(){ avecSon=true; var m=P(); if(m&&m.pause) m.pause(); v.loop=false; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(_){} var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔇 Couper le son'; bt.setAttribute('aria-pressed','true'); }
+  function sonOff(){ if(!avecSon) return; avecSon=false; v.muted=true; v.loop=true; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔊 Écouter Lany'; bt.setAttribute('aria-pressed','false'); var m=P(); if(m&&m.reprise) m.reprise(); }
+  bt.addEventListener('click',function(){ avecSon?sonOff():sonOn(); });
+  v.addEventListener('click',function(){ avecSon?sonOff():sonOn(); });
+  v.addEventListener('ended',sonOff);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) sonOff(); }); }).observe(v);
+})();
+</script>
+
