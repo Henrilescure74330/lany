@@ -972,8 +972,8 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     </div>
     <figure class="case s6 revele luge" style="margin:0">
       <div class="luge-haut"><span class="luge-badge">🔴 EN DIRECT · PISTE NOIRE</span></div>
-      <video id="luge-video" src="{{MP4:luge}}" autoplay muted loop playsinline preload="auto" aria-label="Lany dévale une piste enneigée en luge à toute vitesse"></video>
-      <button type="button" id="luge-son" class="luge-son" aria-pressed="false">🔊 Écouter Lany</button>
+      <video class="v-son" src="{{MP4:luge}}" autoplay muted loop playsinline preload="auto" aria-label="Lany dévale une piste enneigée en luge à toute vitesse"></video>
+      <button type="button" class="luge-son" aria-pressed="false">🔊 Écouter Lany</button>
       <figcaption><b>BabyBoss Extrême 🛷💨</b> Descente de luge à toute vitesse, telle une BabyBoss sponsorisée par Red Bull&nbsp;: piste noire, 10<sup>e</sup>&nbsp;Dan du Semnoz, Annecy. Flashée à 200&nbsp;km/h&nbsp;! Plus rapide qu'une marmotte en furie, plus rapide que Candide Thovex, le skieur de l'extrême. Les marmottes ont applaudi, et la piste a demandé un autographe. Freiner&nbsp;? Une BabyBoss ne freine pas, elle <i>négocie</i> les virages. 😂🏆</figcaption>
     </figure>
     <div class="case c-annecy s6 revele">
@@ -1073,6 +1073,12 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <img src="{{IMG:etretat}}" alt="Lany ado devant les falaises d'Étretat et l'arche de la Manneporte, la mer en contrebas" loading="lazy" style="max-height:520px;object-position:50% 30%">
       <span class="cadre-or"></span>
       <figcaption>Étretat, Normandie&nbsp;: les falaises, la mer… et la reine du karaoké qui chante même pour les mouettes. 🌊🎤</figcaption>
+    </figure>
+    <figure class="case s6 revele luge" style="margin:0">
+      <div class="luge-haut"><span class="luge-badge">🎤 LIVE · SOIRÉE KARAOKÉ</span></div>
+      <video class="v-son" src="{{MP4:karaoke}}" autoplay muted loop playsinline preload="auto" aria-label="Lany chante au micro, en duo, devant une banderole Anniversaire"></video>
+      <button type="button" class="luge-son" aria-pressed="false">🔊 Écouter Lany</button>
+      <figcaption><b>Lany, reine du karaoké 👑🎤</b> Micro en main, couronne invisible sur la tête&nbsp;: quand la BabyBoss chante, la salle se lève, les spots changent de couleur tout seuls et le DJ prend des notes. Elle ne réclame pas le micro&nbsp;: c'est le micro qui la réclame. Score de la machine&nbsp;: 100/100… la machine a demandé un autographe. 😂🎶</figcaption>
     </figure>
   </div>
 </section>
@@ -1342,15 +1348,15 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 </script>
 <script>
 (function(){
-  var v=document.getElementById('luge-video'), bt=document.getElementById('luge-son'); if(!v||!bt) return;
   function P(){ try{ if(window.parent!==window&&parent.musiqueBD) return parent.musiqueBD; }catch(_){} return null; }
-  var avecSon=false;
-  function sonOn(){ avecSon=true; var m=P(); if(m&&m.pause) m.pause(); v.loop=false; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(_){} var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔇 Couper le son'; bt.setAttribute('aria-pressed','true'); }
-  function sonOff(){ if(!avecSon) return; avecSon=false; v.muted=true; v.loop=true; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔊 Écouter Lany'; bt.setAttribute('aria-pressed','false'); var m=P(); if(m&&m.reprise) m.reprise(); }
-  bt.addEventListener('click',function(){ avecSon?sonOff():sonOn(); });
-  v.addEventListener('click',function(){ avecSon?sonOff():sonOn(); });
-  v.addEventListener('ended',sonOff);
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) sonOff(); }); }).observe(v);
+  var actif=null;
+  function sonOff(f){ if(!f||actif!==f) return; actif=null; var v=f.querySelector('video'), bt=f.querySelector('.luge-son'); v.muted=true; v.loop=true; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔊 Écouter Lany'; bt.setAttribute('aria-pressed','false'); var m=P(); if(m&&m.reprise) m.reprise(); }
+  function sonOn(f){ if(actif&&actif!==f){ var autre=actif; actif=null; var av=autre.querySelector('video'), ab=autre.querySelector('.luge-son'); av.muted=true; av.loop=true; ab.textContent='🔊 Écouter Lany'; ab.setAttribute('aria-pressed','false'); }
+    actif=f; var v=f.querySelector('video'), bt=f.querySelector('.luge-son'); var m=P(); if(m&&m.pause) m.pause(); v.loop=false; v.muted=false; v.volume=1; try{ v.currentTime=0; }catch(_){} var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); bt.textContent='🔇 Couper le son'; bt.setAttribute('aria-pressed','true'); }
+  document.querySelectorAll('.luge').forEach(function(f){ var v=f.querySelector('video'), bt=f.querySelector('.luge-son'); if(!v||!bt) return;
+    function bascule(){ actif===f?sonOff(f):sonOn(f); }
+    bt.addEventListener('click',bascule); v.addEventListener('click',bascule); v.addEventListener('ended',function(){ sonOff(f); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) sonOff(f); }); }).observe(v); });
 })();
 </script>
 
